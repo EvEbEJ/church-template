@@ -1,0 +1,179 @@
+[
+  {
+    "slug": "small-practices-of-hope",
+    "title": "Small Practices of Hope",
+    "date": "2026-12-10",
+    "summary": "A few everyday practices can help us notice hope and offer it to one another.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "A quiet moment during a church gathering",
+    "category": "Reflection",
+    "tags": ["hope", "daily life"],
+    "author": "Jordan Lee",
+    "readingTime": 4,
+    "authorBio": "Jordan serves as pastor at Trinity Chapel and enjoys helping people find thoughtful ways to practice faith in daily life.",
+    "authorPhoto": "/images/pastor-lee.jpg",
+    "body": [
+      {
+        "type": "richText",
+        "heading": "Hope can begin small",
+        "body": [
+          "Hope is sometimes a quiet practice: noticing a neighbor, taking a breath, or asking for help when the day feels heavy.",
+          "These small practices do not solve everything, but they can remind us that care is available and that we can offer it to one another."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Encourage one another and build each other up.",
+        "attribution": "1 Thessalonians 5:11"
+      }
+    ]
+  },
+  {
+    "slug": "making-room-at-the-table",
+    "title": "Making Room at the Table",
+    "date": "2026-11-21",
+    "summary": "Hospitality can begin with listening, sharing a meal, and making room for another story.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Church volunteers preparing a welcoming community meal",
+    "category": "Community",
+    "tags": ["welcome", "community"],
+    "author": "Alex Morgan",
+    "readingTime": 5,
+    "authorBio": "Alex helps coordinate community life and believes hospitality begins with listening.",
+    "authorPhoto": "/images/alex-morgan.jpg",
+    "body": [
+      {
+        "type": "imageText",
+        "heading": "Hospitality starts with attention",
+        "body": [
+          "Making room at the table can be as simple as learning someone's name and listening without rushing to respond.",
+          "Shared meals offer a natural place for stories, laughter, and new friendships to grow."
+        ],
+        "image": "/images/ministry.jpg",
+        "imageAlt": "Volunteers setting a welcoming table for a community meal",
+        "imagePosition": "left"
+      },
+      {
+        "type": "callout",
+        "title": "A small invitation matters",
+        "text": "Invite a neighbor or new friend to share a meal or a cup of coffee this week."
+      }
+    ]
+  },
+  {
+    "slug": "a-gentler-kind-of-busy",
+    "title": "A Gentler Kind of Busy",
+    "date": "2026-10-19",
+    "summary": "Rethinking our rhythms and making space for rest, attention, and care.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "The peaceful exterior of Trinity Chapel",
+    "category": "Wellbeing",
+    "tags": ["rest", "daily life"],
+    "author": "Jordan Lee",
+    "readingTime": 6,
+    "authorBio": "Jordan serves as pastor at Trinity Chapel and writes about faith, community, and everyday rhythms.",
+    "authorPhoto": "/images/pastor-lee.jpg",
+    "body": [
+      {
+        "type": "richText",
+        "heading": "Rest is part of a healthy rhythm",
+        "body": [
+          "Busy seasons can make rest feel like something we have to earn. But rest is also a way to receive our limits with kindness and return to what matters with care."
+        ]
+      },
+      {
+        "type": "steps",
+        "heading": "Make space for a gentler rhythm",
+        "steps": [
+          { "title": "Choose one pause", "text": "Set aside a few minutes without a task or screen." },
+          { "title": "Name what can wait", "text": "Identify one responsibility that can be shared or postponed." },
+          { "title": "Reconnect", "text": "Spend unhurried time with someone who helps you feel grounded." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "serving-side-by-side",
+    "title": "Serving Side by Side",
+    "date": "2026-09-08",
+    "summary": "What we learn when we join our neighbors in practical, shared work.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Community volunteers working together",
+    "category": "Outreach",
+    "tags": ["service", "neighbors"],
+    "author": "Sam Rivera",
+    "readingTime": 3
+  },
+  {
+    "slug": "questions-belong-here",
+    "title": "Questions Belong Here",
+    "date": "2026-08-12",
+    "summary": "Curiosity and honest questions can help faith grow deeper and kinder.",
+    "image": "/images/pastor-lee.jpg",
+    "imageAlt": "Pastor Jordan Lee in conversation with a church member",
+    "category": "Faith",
+    "tags": ["faith", "questions"],
+    "author": "Jordan Lee",
+    "readingTime": 5
+  },
+  {
+    "slug": "learning-to-listen",
+    "title": "Learning to Listen",
+    "date": "2026-06-30",
+    "summary": "Listening well is one way we show respect, patience, and care.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "Members of the congregation gathered together",
+    "category": "Community",
+    "tags": ["listening", "care"],
+    "author": "Alex Morgan",
+    "readingTime": 4
+  },
+  {
+    "slug": "growing-through-change",
+    "title": "Growing Through Change",
+    "date": "2026-04-17",
+    "summary": "A reflection on the steady support that helps us navigate seasons of change.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "Trinity Chapel standing in the neighborhood",
+    "category": "Reflection",
+    "tags": ["growth", "hope"],
+    "author": "Jordan Lee",
+    "readingTime": 7
+  },
+  {
+    "slug": "gratitude-in-the-ordinary",
+    "title": "Gratitude in the Ordinary",
+    "date": "2026-02-05",
+    "summary": "Finding moments of gratitude in simple, everyday parts of life.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Volunteers sharing a moment of connection",
+    "category": "Reflection",
+    "tags": ["gratitude", "daily life"],
+    "author": "Sam Rivera",
+    "readingTime": 3
+  },
+  {
+    "slug": "a-community-that-cares",
+    "title": "A Community That Cares",
+    "date": "2025-12-15",
+    "summary": "The small, dependable ways people show up for one another can change a community.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Volunteers offering care at a community gathering",
+    "category": "Community",
+    "tags": ["care", "neighbors"],
+    "author": "Alex Morgan",
+    "readingTime": 4
+  },
+  {
+    "slug": "finding-light-together",
+    "title": "Finding Light Together",
+    "date": "2025-09-10",
+    "summary": "A reflection on the encouragement we find by walking through difficult seasons together.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "Congregation sharing a reflective moment",
+    "category": "Faith",
+    "tags": ["hope", "community"],
+    "author": "Jordan Lee",
+    "readingTime": 6
+  }
+]

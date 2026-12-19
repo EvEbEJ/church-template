@@ -1,0 +1,53 @@
+// Tailwind color palette exported from Figma (Mode 1)
+// Usage in tailwind.config.js: theme: { extend: { colors: require('./tailwind.colors') } }
+module.exports = {
+  primary: {
+    100: '#F2F6EE',
+    200: '#E5EEDD',
+    300: '#D9EAC8',
+    400: '#ADD883',
+    500: '#73B82E',
+    600: '#6BA136',
+    700: '#597F34',
+    800: '#47632C',
+    900: '#334521',
+  },
+  neutral: {
+    100: '#F7F8F7',
+    200: '#EBEDE9',
+    300: '#D9DDD5',
+    400: '#B2BAAB',
+    500: '#808C73',
+    600: '#6B7660',
+    700: '#596250',
+    800: '#404639',
+    900: '#262A22',
+  },
+  success: {
+    200: '#F5FAF8',
+    300: '#E2F3EC',
+    400: '#9BD9BF',
+    500: '#40BF8A',
+    600: '#43A37B',
+    700: '#356E56',
+    800: '#2B5443',
+  },
+  warning: {
+    200: '#FCFAF3',
+    300: '#F7F1D4',
+    400: '#F2E5A6',
+    500: '#F0DB75',
+    600: '#D1BA47',
+    700: '#8A7A28',
+    800: '#595126',
+  },
+  caution: {
+    200: '#FEF6F6',
+    300: '#FCE4E4',
+    400: '#EF8F8F',
+    500: '#F34A4A',
+    600: '#D93F3F',
+    700: '#8F2D2D',
+    800: '#5C2323',
+  },
+};

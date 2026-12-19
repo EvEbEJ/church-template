@@ -1,0 +1,279 @@
+[
+  {
+    "slug": "community-breakfast-2027-01",
+    "title": "Community Breakfast",
+    "date": "2027-01-09",
+    "summary": "Share a relaxed breakfast and conversation with neighbors and friends.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Neighbors gathering for a community meal",
+    "category": "Community",
+    "tags": ["fellowship", "food"],
+    "startTime": "9:00 AM",
+    "endTime": "10:30 AM",
+    "location": "Fellowship Hall",
+    "recurring": "Second Saturday of each month",
+    "address": "125 Oak Street, Springfield, IL 62704",
+    "contactName": "Sam Rivera",
+    "contactEmail": "sam.rivera@example.com",
+    "cost": "Free",
+    "whatToBring": ["A favorite breakfast dish to share (optional)", "A reusable mug"],
+    "body": [
+      {
+        "type": "richText",
+        "heading": "A table for neighbors",
+        "body": [
+          "Come as you are for a relaxed morning of food and conversation. You are welcome to bring something to share, but there is no expectation to do so."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "There is always room for one more at the table.",
+        "attribution": "Trinity Chapel community"
+      }
+    ]
+  },
+  {
+    "slug": "winter-service-day-2027",
+    "title": "Winter Service Day",
+    "date": "2027-01-16",
+    "summary": "Join a morning of practical projects supporting local families.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "Volunteers preparing to serve the neighborhood",
+    "category": "Outreach",
+    "tags": ["outreach", "service", "community"],
+    "startTime": "10:00 AM",
+    "endTime": "1:00 PM",
+    "location": "Trinity Chapel",
+    "registrationUrl": "https://example.com/register/winter-service",
+    "address": "125 Oak Street, Springfield, IL 62704",
+    "contactName": "Sam Rivera",
+    "contactEmail": "sam.rivera@example.com",
+    "cost": "Free",
+    "whatToBring": ["Comfortable clothes", "Work gloves if you have them"],
+    "body": [
+      {
+        "type": "richText",
+        "heading": "Serve side by side",
+        "body": [
+          "Spend the morning helping with practical projects selected with local partners. Volunteers of different experience levels are welcome."
+        ]
+      },
+      {
+        "type": "steps",
+        "heading": "What to expect",
+        "steps": [
+          { "title": "Gather", "text": "Meet the volunteer team in the Fellowship Hall." },
+          { "title": "Choose a project", "text": "We will share the available tasks and help you find a good fit." },
+          { "title": "Serve together", "text": "Work in small groups and take breaks as needed." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "family-game-night-2027-01",
+    "title": "Family Game Night",
+    "date": "2027-01-23",
+    "summary": "Bring a favorite game and enjoy an evening together.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "Families spending time together at church",
+    "category": "Children",
+    "tags": ["children", "families", "fellowship"],
+    "startTime": "5:30 PM",
+    "endTime": "7:30 PM",
+    "location": "Fellowship Hall",
+    "address": "125 Oak Street, Springfield, IL 62704",
+    "contactName": "Taylor Brooks",
+    "contactEmail": "taylor.brooks@example.com",
+    "cost": "Free",
+    "whatToBring": ["A favorite board game (optional)"],
+    "body": [
+      {
+        "type": "richText",
+        "heading": "An evening for all ages",
+        "body": [
+          "Join us for a casual evening of games, snacks, and conversation. Bring a favorite game or simply come ready to try something new."
+        ]
+      },
+      {
+        "type": "accordion",
+        "heading": "A few helpful details",
+        "items": [
+          { "question": "Do I need to bring a game?", "answer": "No. We will have games available, and bringing one is completely optional." },
+          { "question": "Can I come by myself?", "answer": "Yes. Hosts will help everyone find a table and join a game." }
+        ]
+      },
+      {
+        "type": "cta",
+        "heading": "We would love to see you",
+        "text": "Come for the whole evening or drop in when you can.",
+        "buttons": [
+          { "label": "Explore other events", "href": "/events" }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "winter-book-circle",
+    "title": "Winter Youth Book Circle",
+    "date": "2027-02-04",
+    "summary": "Read, reflect, and share conversation in a friendly small group.",
+    "image": "/images/youth.jpg",
+    "imageAlt": "Youth group members reading and sharing conversation",
+    "category": "Youth",
+    "tags": ["youth", "learning", "community"],
+    "startTime": "6:30 PM",
+    "endTime": "8:00 PM",
+    "location": "Room 2",
+    "recurring": "First Thursday of each month"
+  },
+  {
+    "slug": "womens-community-gathering",
+    "title": "Women's Community Gathering",
+    "date": "2027-02-11",
+    "summary": "Share conversation, encouragement, and a relaxed evening together.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Women sharing conversation at a church gathering",
+    "category": "Women",
+    "tags": ["women", "fellowship", "community"],
+    "startTime": "6:30 PM",
+    "endTime": "8:00 PM",
+    "location": "Fellowship Hall"
+  },
+  {
+    "slug": "community-breakfast-2027-02",
+    "title": "Community Breakfast",
+    "date": "2027-02-13",
+    "summary": "Enjoy a shared breakfast and meet someone new.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Community members sharing breakfast",
+    "category": "Community",
+    "tags": ["fellowship", "food"],
+    "startTime": "9:00 AM",
+    "endTime": "10:30 AM",
+    "location": "Fellowship Hall",
+    "recurring": "Second Saturday of each month"
+  },
+  {
+    "slug": "neighborhood-care-workshop",
+    "title": "Neighborhood Care Workshop",
+    "date": "2027-02-20",
+    "summary": "Learn practical ways to support neighbors and local organizations.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "Community volunteers planning a service project",
+    "category": "Outreach",
+    "tags": ["outreach", "service", "learning"],
+    "startTime": "11:00 AM",
+    "endTime": "1:00 PM",
+    "location": "Fellowship Hall",
+    "registrationUrl": "https://example.com/register/neighborhood-care"
+  },
+  {
+    "slug": "mens-breakfast-and-conversation",
+    "title": "Men's Breakfast and Conversation",
+    "date": "2027-02-18",
+    "summary": "Gather for breakfast, meaningful conversation, and time to connect.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Friends gathering around a table for breakfast",
+    "category": "Men",
+    "tags": ["men", "fellowship", "community"],
+    "startTime": "8:00 AM",
+    "endTime": "9:30 AM",
+    "location": "Fellowship Hall"
+  },
+  {
+    "slug": "midweek-worship-and-prayer",
+    "title": "Midweek Worship and Prayer",
+    "date": "2027-02-24",
+    "summary": "A quiet midweek gathering for music, reflection, and shared prayer.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "Congregation gathered for a midweek worship service",
+    "category": "Worship",
+    "tags": ["worship", "music", "prayer"],
+    "startTime": "6:30 PM",
+    "endTime": "7:30 PM",
+    "location": "Main Sanctuary"
+  },
+  {
+    "slug": "family-game-night-2027-02",
+    "title": "Family Game Night",
+    "date": "2027-02-27",
+    "summary": "An evening of games, snacks, and friendship for all ages.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "Friends enjoying a church community event",
+    "category": "Community",
+    "tags": ["families", "fellowship"],
+    "startTime": "5:30 PM",
+    "endTime": "7:30 PM",
+    "location": "Fellowship Hall"
+  },
+  {
+    "slug": "spring-welcome-table",
+    "title": "Spring Welcome Table",
+    "date": "2024-04-12",
+    "summary": "A shared meal celebrating the many stories in our community.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Volunteers preparing a shared community meal",
+    "category": "Community",
+    "tags": ["welcome", "food"],
+    "startTime": "12:00 PM",
+    "endTime": "2:00 PM",
+    "location": "Fellowship Hall",
+    "address": "125 Oak Street, Springfield, IL 62704",
+    "contactName": "Alex Morgan",
+    "contactEmail": "alex.morgan@example.com",
+    "cost": "Free",
+    "body": [
+      {
+        "type": "imageText",
+        "heading": "A shared meal, many stories",
+        "body": [
+          "Neighbors gathered for a welcoming meal and conversation. Thank you to everyone who helped prepare food and make space for new connections."
+        ],
+        "image": "/images/ministry.jpg",
+        "imageAlt": "Community volunteers sharing a meal around a table",
+        "imagePosition": "right"
+      }
+    ]
+  },
+  {
+    "slug": "summer-neighborhood-cleanup",
+    "title": "Summer Neighborhood Cleanup",
+    "date": "2026-07-18",
+    "summary": "Neighbors worked together to care for shared outdoor spaces.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "Church volunteers caring for the neighborhood",
+    "category": "Outreach",
+    "tags": ["outreach", "service", "neighborhood"],
+    "startTime": "9:00 AM",
+    "endTime": "11:30 AM",
+    "location": "Meet at Trinity Chapel"
+  },
+  {
+    "slug": "community-breakfast-2027-03",
+    "title": "Community Breakfast",
+    "date": "2027-03-13",
+    "summary": "Gather for breakfast and conversation with people from across the neighborhood.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Friends sharing breakfast around a table",
+    "category": "Community",
+    "tags": ["fellowship", "food"],
+    "startTime": "9:00 AM",
+    "endTime": "10:30 AM",
+    "location": "Fellowship Hall",
+    "recurring": "Second Saturday of each month"
+  },
+  {
+    "slug": "spring-volunteer-orientation",
+    "title": "Spring Volunteer Orientation",
+    "date": "2027-03-20",
+    "summary": "Meet ministry leaders and learn about ways to volunteer this spring.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "Volunteers gathering at the chapel entrance",
+    "category": "Outreach",
+    "tags": ["outreach", "volunteer", "community"],
+    "startTime": "10:00 AM",
+    "endTime": "11:30 AM",
+    "location": "Fellowship Hall",
+    "registrationUrl": "https://example.com/register/volunteer-orientation"
+  }
+]

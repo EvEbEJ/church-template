@@ -1,0 +1,66 @@
+{
+  "slug": "beliefs",
+  "variant": "editorial",
+  "title": "What We Believe",
+  "subtitle": "A simple overview of the convictions that guide our life together as a church.",
+  "blocks": [
+    {
+      "type": "richText",
+      "heading": "Scripture",
+      "body": [
+        "We receive the Bible as a trustworthy witness to God and a guide for faith and life. We read it together with humility, seeking wisdom for how to love God and our neighbors.",
+        "Our understanding continues to grow through prayer, thoughtful study, and conversation in community."
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "Your word is a lamp to my feet and a light to my path.",
+      "attribution": "Psalm 119:105"
+    },
+    {
+      "type": "richText",
+      "heading": "God",
+      "body": [
+        "We believe in one loving God, known to Christians as Father, Son, and Holy Spirit. God is the source of life, present with us in every season, and always at work bringing hope and renewal."
+      ]
+    },
+    {
+      "type": "richText",
+      "heading": "Salvation",
+      "body": [
+        "We believe that grace is a gift, received through faith and expressed in a life of love. In Jesus, we see God's welcome, forgiveness, and invitation into a renewed relationship with God and one another.",
+        "We respond to this gift by practicing compassion, seeking justice, and extending forgiveness."
+      ]
+    },
+    {
+      "type": "richText",
+      "heading": "The Church",
+      "body": [
+        "The church is a community of people learning to follow Jesus together. We gather for worship, care for one another, welcome questions, and serve our neighbors with generosity.",
+        "No one has to have everything figured out to find a place among us."
+      ]
+    },
+    {
+      "type": "richText",
+      "heading": "Our Hope",
+      "body": [
+        "We trust that God's love is stronger than fear and that renewal is possible for people and communities. With hope, we work for a more peaceful and generous world while looking toward the promise of all things made new."
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Questions are welcome here",
+      "text": "Come meet us, share what you are wondering about, and discover a community that is glad to walk alongside you.",
+      "buttons": [
+        {
+          "label": "Plan Your Visit",
+          "section": "visit"
+        },
+        {
+          "label": "Get in Touch",
+          "href": "/contact"
+        }
+      ]
+    }
+  ]
+}

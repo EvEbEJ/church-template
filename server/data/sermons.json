@@ -1,0 +1,292 @@
+[
+  {
+    "slug": "hope-for-the-journey",
+    "title": "Hope for the Journey",
+    "date": "2026-12-13",
+    "summary": "A message about finding steady hope and encouragement for every season of life.",
+    "image": "/images/lamb.jpg",
+    "imageAlt": "A lamb representing the Lamb of God sermon series",
+    "category": "Sunday Service",
+    "tags": ["hope", "faith"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Lamb of God",
+    "scripture": "John 6:35-40",
+    "mediaType": "both",
+    "mediaUrl": "/sermons/hope-for-the-journey",
+    "videoUrl": "https://www.youtube.com/watch?v=ysz5S6PUM-U",
+    "audioUrl": "/media/replace-with-hope-for-the-journey.mp3",
+    "notesUrl": "/documents/hope-for-the-journey-notes.pdf",
+    "discussionQuestions": [
+      "Where have you noticed hope in an ordinary part of your week?",
+      "Who could use a word of encouragement from you?"
+    ],
+    "transcript": "Welcome. Today we are reflecting on the hope that grows when we encourage one another and make room for grace in every season.",
+    "body": [
+      {
+        "type": "richText",
+        "heading": "Hope for the road ahead",
+        "body": [
+          "Hope is not pretending that every season is easy. It is the steady confidence that we do not walk through uncertainty alone.",
+          "Paul's words invite us to receive joy and peace as we practice trust, patience, and care for one another."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "May the God of hope fill you with all joy and peace as you trust in him.",
+        "attribution": "Romans 15:13"
+      }
+    ]
+  },
+  {
+    "slug": "love-in-action",
+    "title": "Love in Action",
+    "date": "2026-12-06",
+    "summary": "Discover practical ways to live out compassion in our neighborhoods.",
+    "image": "/images/lamb.jpg",
+    "imageAlt": "A lamb representing the Lamb of God sermon series",
+    "category": "Sunday Service",
+    "tags": ["love", "service"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Lamb of God",
+    "scripture": "John 5:19-24",
+    "mediaType": "video",
+    "mediaUrl": "/sermons/love-in-action",
+    "videoUrl": "https://youtu.be/ScMzIvxBSi4",
+    "body": [
+      {
+        "type": "imageText",
+        "heading": "Love becomes visible",
+        "body": [
+          "Love is more than a good intention. It takes shape in the attention we give, the needs we notice, and the practical help we offer.",
+          "Small acts of kindness can become a faithful presence in our homes and neighborhoods."
+        ],
+        "image": "/images/ministry.jpg",
+        "imageAlt": "Volunteers serving together at a community gathering",
+        "imagePosition": "right"
+      },
+      {
+        "type": "callout",
+        "title": "Try one practical act of care",
+        "text": "Choose one person or neighbor to check in with this week and ask how you can help."
+      }
+    ]
+  },
+  {
+    "slug": "a-place-at-the-table",
+    "title": "A Place at the Table",
+    "date": "2026-11-29",
+    "summary": "A reflection on belonging, welcome, and building a community for everyone.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "The welcoming entrance to Trinity Chapel",
+    "category": "Sunday Service",
+    "tags": ["welcome", "community"],
+    "speaker": "Guest Speaker Alex Morgan",
+    "series": "Room for Everyone",
+    "scripture": "Luke 14:15-24",
+    "mediaType": "audio",
+    "mediaUrl": "/sermons/a-place-at-the-table",
+    "audioUrl": "/media/replace-with-a-place-at-the-table.mp3",
+    "body": [
+      {
+        "type": "richText",
+        "heading": "A welcome with room to grow",
+        "body": [
+          "Jesus tells a story about a table made larger than anyone expected. The invitation is generous, and it asks us to make welcome a practice.",
+          "A community of belonging is built when we listen to each other's stories and leave room for people to arrive as they are."
+        ]
+      },
+      {
+        "type": "steps",
+        "heading": "Practice a wider welcome",
+        "steps": [
+          { "title": "Notice", "text": "Pay attention to who may be standing at the edge of a conversation." },
+          { "title": "Invite", "text": "Offer a simple invitation without pressure or expectation." },
+          { "title": "Listen", "text": "Make space for another person's story and experience." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "small-steps-of-faith",
+    "title": "Small Steps of Faith",
+    "date": "2026-11-22",
+    "summary": "Encouragement to trust the next step, even when the whole path is not yet clear.",
+    "image": "/images/lamb.jpg",
+    "imageAlt": "A lamb representing the Lamb of God sermon series",
+    "category": "Sunday Service",
+    "tags": ["faith", "trust"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Lamb of God",
+    "scripture": "John 4:7-14",
+    "mediaType": "both",
+    "mediaUrl": "/sermons/small-steps-of-faith",
+    "videoUrl": "https://www.youtube.com/watch?v=ysz5S6PUM-U",
+    "audioUrl": "/media/replace-with-small-steps-of-faith.mp3",
+    "discussionQuestions": [
+      "What is one next step you can take without knowing the whole path?",
+      "Who helps you stay grounded when plans change?"
+    ],
+    "transcript": "Faith often grows through the next small step. We can move forward with humility, asking for wisdom and receiving support from our community.",
+    "body": [
+      {
+        "type": "richText",
+        "heading": "Trust one step at a time",
+        "body": [
+          "We often want a complete map before we begin. Wisdom can instead look like taking one faithful step and remaining open to what we learn along the way."
+        ]
+      },
+      {
+        "type": "accordion",
+        "heading": "Reflect on the next step",
+        "items": [
+          { "question": "What if I feel uncertain?", "answer": "Uncertainty can be named honestly. Ask for support and focus on the next kind, responsible action." },
+          { "question": "How can community help?", "answer": "Trusted people can listen, share perspective, and remind us that we do not have to carry every decision alone." }
+        ]
+      },
+      {
+        "type": "cardGrid",
+        "heading": "Simple practices for the week",
+        "cards": [
+          { "title": "Pause", "text": "Take a quiet moment before making a difficult choice." },
+          { "title": "Ask", "text": "Invite a trusted friend to listen and offer perspective." }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "a-practice-of-gratitude",
+    "title": "A Practice of Gratitude",
+    "date": "2026-11-15",
+    "summary": "Simple ways gratitude can shape the way we notice and care for one another.",
+    "image": "/images/lamb.jpg",
+    "imageAlt": "A lamb representing the Lamb of God sermon series",
+    "category": "Sunday Service",
+    "tags": ["gratitude", "daily life"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Lamb of God",
+    "scripture": "John 3:16-21",
+    "mediaType": "video",
+    "body": [
+      {
+        "type": "richText",
+        "heading": "Notice what is already here",
+        "body": [
+          "Gratitude does not ask us to ignore hardship. It helps us notice the people, moments, and sources of support that remain present alongside it."
+        ]
+      },
+      {
+        "type": "cta",
+        "heading": "Make a little room for gratitude",
+        "text": "Take a moment today to name one ordinary thing that brought comfort or connection.",
+        "buttons": [
+          { "label": "Explore more sermons", "href": "/sermons" }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "when-the-way-is-unclear",
+    "title": "When the Way Is Unclear",
+    "date": "2026-11-08",
+    "summary": "Finding companionship and courage through seasons of uncertainty.",
+    "image": "/images/lamb.jpg",
+    "imageAlt": "A lamb representing the Lamb of God sermon series",
+    "category": "Sunday Service",
+    "tags": ["courage", "hope"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Lamb of God",
+    "scripture": "John 2:1-11",
+    "mediaType": "audio",
+    "mediaUrl": "/sermons/when-the-way-is-unclear"
+  },
+  {
+    "slug": "the-work-of-peacemaking",
+    "title": "The Work of Peacemaking",
+    "date": "2026-11-01",
+    "summary": "A practical invitation to listen well and take steps toward peace.",
+    "image": "/images/lamb.jpg",
+    "imageAlt": "A lamb representing the Lamb of God sermon series",
+    "category": "Sunday Service",
+    "tags": ["peace", "service"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Lamb of God",
+    "scripture": "John 1:29-34",
+    "mediaType": "both",
+    "mediaUrl": "/sermons/the-work-of-peacemaking"
+  },
+  {
+    "slug": "a-generous-life",
+    "title": "A Generous Life",
+    "date": "2026-10-25",
+    "summary": "Exploring generosity as a joyful practice of care, not a measure of worth.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "Congregation gathered during a Sunday service",
+    "category": "Sunday Service",
+    "tags": ["generosity", "care"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Faith in Real Life",
+    "scripture": "2 Corinthians 9:6-8",
+    "mediaType": "video",
+    "mediaUrl": "/sermons/a-generous-life"
+  },
+  {
+    "slug": "room-to-grow",
+    "title": "Room to Grow",
+    "date": "2026-10-18",
+    "summary": "How patience and community help us keep growing through every season.",
+    "image": "/images/pastor-lee.jpg",
+    "imageAlt": "Pastor teaching during worship",
+    "category": "Sunday Service",
+    "tags": ["growth", "community"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "New Beginnings",
+    "scripture": "Philippians 1:6",
+    "mediaType": "audio",
+    "mediaUrl": "/sermons/room-to-grow"
+  },
+  {
+    "slug": "listening-for-wisdom",
+    "title": "Listening for Wisdom",
+    "date": "2026-10-11",
+    "summary": "Making space to listen to God, to our neighbors, and to our own lives.",
+    "image": "/images/church-building.jpg",
+    "imageAlt": "Quiet view of the chapel exterior",
+    "category": "Sunday Service",
+    "tags": ["wisdom", "prayer"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "New Beginnings",
+    "scripture": "James 1:5",
+    "mediaType": "both",
+    "mediaUrl": "/sermons/listening-for-wisdom"
+  },
+  {
+    "slug": "the-gift-of-rest",
+    "title": "The Gift of Rest",
+    "date": "2026-10-04",
+    "summary": "A reminder that rest is a part of faithful living and a gift to receive.",
+    "image": "/images/worship.jpg",
+    "imageAlt": "A peaceful moment during church worship",
+    "category": "Sunday Service",
+    "tags": ["rest", "wellbeing"],
+    "speaker": "Guest Speaker Alex Morgan",
+    "series": "New Beginnings",
+    "scripture": "Matthew 11:28-30",
+    "mediaType": "video",
+    "mediaUrl": "/sermons/the-gift-of-rest"
+  },
+  {
+    "slug": "faith-around-the-table",
+    "title": "Faith Around the Table",
+    "date": "2026-09-27",
+    "summary": "Sharing meals and stories as everyday ways to practice welcome.",
+    "image": "/images/ministry.jpg",
+    "imageAlt": "Church members serving a community meal",
+    "category": "Sunday Service",
+    "tags": ["welcome", "community"],
+    "speaker": "Pastor Jordan Lee",
+    "series": "Room for Everyone",
+    "scripture": "Acts 2:46-47",
+    "mediaType": "audio",
+    "mediaUrl": "/sermons/faith-around-the-table"
+  }
+]

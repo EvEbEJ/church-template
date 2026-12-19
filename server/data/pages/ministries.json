@@ -1,0 +1,84 @@
+{
+  "slug": "ministries",
+  "variant": "visual",
+  "title": "Find Your Place",
+  "subtitle": "Discover ways to grow in faith, build friendships, and serve our neighbors.",
+  "heroImage": "/images/youth.jpg",
+  "heroImageAlt": "Young people gathered for a church youth program",
+  "blocks": [
+    {
+      "type": "imageText",
+      "heading": "There is room for you",
+      "body": [
+        "Our ministries create welcoming spaces to learn, serve, and build lasting connections. Whether you are new to church or have been part of a community for years, you can find a place to take part.",
+        "Start with what interests you and meet others who are glad to share the journey."
+      ],
+      "image": "/images/ministry.jpg",
+      "imageAlt": "Volunteers sharing a moment while serving together",
+      "imagePosition": "left"
+    },
+    {
+      "type": "cardGrid",
+      "heading": "A community for every season",
+      "cards": [
+        {
+          "title": "Children",
+          "text": "A caring, age-appropriate place for children to learn, ask questions, and grow.",
+          "href": "/events?category=Children"
+        },
+        {
+          "title": "Youth",
+          "text": "Friendship, honest conversation, and opportunities to make a difference.",
+          "href": "/events?category=Youth"
+        },
+        {
+          "title": "Women",
+          "text": "Gather for encouragement, meaningful conversation, and shared learning.",
+          "href": "/events?category=Women"
+        },
+        {
+          "title": "Men",
+          "text": "Build community through regular gatherings, service, and reflection.",
+          "href": "/events?category=Men"
+        },
+        {
+          "title": "Worship",
+          "text": "Help create a warm and welcoming worship experience through music and service.",
+          "href": "/events?category=Worship"
+        },
+        {
+          "title": "Outreach",
+          "text": "Work alongside local partners to support our neighbors with practical care.",
+          "href": "/events?category=Outreach"
+        }
+      ]
+    },
+    {
+      "type": "imageText",
+      "heading": "Serve our neighbors",
+      "body": [
+        "We believe community care starts by listening. Our outreach team works with local organizations on practical projects that respond to needs in the neighborhood.",
+        "Everyone is welcome to join in, whether you have an hour to share or a skill you would like to offer."
+      ],
+      "image": "/images/community.jpg",
+      "imageAlt": "Members of the church community serving together",
+      "imagePosition": "right",
+      "imageCrop": "two-thirds"
+    },
+    {
+      "type": "cta",
+      "heading": "Take your next step",
+      "text": "Tell us what you are interested in and we will help you find a good place to begin.",
+      "buttons": [
+        {
+          "label": "Get Involved",
+          "href": "/contact?topic=get-involved"
+        },
+        {
+          "label": "See All Events",
+          "href": "/events"
+        }
+      ]
+    }
+  ]
+}

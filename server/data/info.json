@@ -1,0 +1,37 @@
+{
+  "name": "Trinity Chapel",
+  "address": "123 Main Street, Springfield, IL 62701",
+  "addressDetails": {
+    "streetAddress": "123 Main Street",
+    "addressLocality": "Springfield",
+    "addressRegion": "IL",
+    "postalCode": "62701",
+    "addressCountry": "US"
+  },
+  "phone": "(555) 010-2027",
+  "email": "hello@trinitychapel.example",
+  "socialLinks": {
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/",
+    "youtube": "https://www.youtube.com/"
+  },
+  "officeHours": [
+    {
+      "days": "Monday-Friday",
+      "hours": "9:00 AM-4:00 PM",
+      "schema": "Mo-Fr 09:00-16:00"
+    }
+  ],
+  "serviceTimes": [
+    {
+      "day": "Sunday",
+      "name": "Sunday Worship",
+      "time": "10:00 AM"
+    },
+    {
+      "day": "Wednesday",
+      "name": "Midweek Gathering",
+      "time": "6:30 PM"
+    }
+  ]
+}

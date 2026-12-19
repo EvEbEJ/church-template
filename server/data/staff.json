@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Jordan Lee",
+    "role": "Lead Pastor",
+    "photo": "/images/pastor-lee.jpg",
+    "photoAlt": "Jordan Lee, lead pastor at Trinity Chapel",
+    "photoPosition": "85% center",
+    "shortBio": "Jordan enjoys helping people connect faith with everyday life.",
+    "fullBio": "Jordan has served Trinity Chapel for several years and loves creating welcoming spaces for thoughtful conversation. Outside the church, Jordan enjoys walking local trails, sharing meals with friends, and reading.",
+    "email": "jordan@trinitychapel.example",
+    "order": 1
+  },
+  {
+    "name": "Alex Morgan",
+    "role": "Community Life Director",
+    "photo": "/images/alex-morgan.jpg",
+    "photoAlt": "Alex Morgan, community life director at Trinity Chapel",
+    "photoPosition": "50% 40%",
+    "shortBio": "Alex helps people find meaningful ways to connect and serve.",
+    "fullBio": "Alex works with volunteers and community partners to build programs rooted in welcome and practical care. Alex especially enjoys neighborhood events and helping new people find their place.",
+    "email": "alex@trinitychapel.example",
+    "order": 2
+  },
+  {
+    "name": "Sam Rivera",
+    "role": "Worship Coordinator",
+    "photo": "/images/sam-rivera.jpg",
+    "photoAlt": "Sam Rivera, worship coordinator at Trinity Chapel",
+    "photoPosition": "50% 40%",
+    "shortBio": "Sam brings musicians together to create a warm worship experience.",
+    "fullBio": "Sam coordinates music and worship volunteers at Trinity Chapel. Sam believes music can help people feel at home and enjoys discovering songs from many traditions.",
+    "email": "sam@trinitychapel.example",
+    "order": 3
+  },
+  {
+    "name": "Taylor Brooks",
+    "role": "Children and Families Coordinator",
+    "photo": "/images/taylor-brooks.jpg",
+    "photoAlt": "Taylor Brooks, children and families coordinator at Trinity Chapel",
+    "photoPosition": "50% 20%",
+    "shortBio": "Taylor supports children and families as they grow in community.",
+    "fullBio": "Taylor helps create safe, joyful spaces where children can ask questions and families can build friendships. Taylor is glad to help first-time visitors learn about family programs.",
+    "order": 4
+  },
+  {
+    "name": "Casey Nguyen",
+    "role": "Office Administrator",
+    "photo": "/images/casey-nguyen.jpg",
+    "photoAlt": "Casey Nguyen, office administrator at Trinity Chapel",
+    "photoPosition": "90% center",
+    "shortBio": "Casey keeps the day-to-day details moving and welcomes visitors.",
+    "fullBio": "Casey helps coordinate the chapel office, schedules, and communications. Casey enjoys meeting guests and making sure people can find the information and support they need.",
+    "email": "casey@trinitychapel.example",
+    "order": 5
+  },
+  {
+    "name": "Morgan Ellis",
+    "role": "Outreach Coordinator",
+    "photo": "/images/morgan-ellis.jpg",
+    "photoAlt": "Morgan Ellis, outreach coordinator at Trinity Chapel",
+    "photoPosition": "50% 40%",
+    "shortBio": "Morgan builds relationships with local service organizations.",
+    "fullBio": "Morgan works with volunteers and local organizations on projects that respond to community needs. Morgan is passionate about listening first and building long-term partnerships.",
+    "email": "morgan@trinitychapel.example",
+    "order": 6
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "slug": "plan-your-visit",
+  "variant": "guide",
+  "title": "Plan Your Visit",
+  "subtitle": "We look forward to welcoming you. Here is what you can expect on your first Sunday.",
+  "heroImage": "/images/church-building.jpg",
+  "heroImageAlt": "Trinity Chapel building and front entrance",
+  "blocks": [
+    {
+      "type": "richText",
+      "heading": "What to Expect",
+      "body": [
+        "Our Sunday gathering is relaxed and welcoming. You will find people of different ages and backgrounds, thoughtful music, prayer, and a message connected to everyday life.",
+        "Come as you are. There is no dress code, and you are welcome to participate as much or as little as feels comfortable."
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "Your First Sunday",
+      "steps": [
+        {
+          "number": 1,
+          "title": "Arrive when you can",
+          "text": "Sunday Worship begins at 10:00 AM. Our greeters can help you find the entrance and answer any questions."
+        },
+        {
+          "number": 2,
+          "title": "Get comfortable",
+          "text": "Find a seat that works for you. Coffee and friendly conversation are available before the service."
+        },
+        {
+          "number": 3,
+          "title": "Join in your own way",
+          "text": "You are welcome to sing, listen, pray, or simply take in the service at your own pace."
+        },
+        {
+          "number": 4,
+          "title": "Say hello",
+          "text": "After the service, meet a few people or ask a host about ways to learn more. There is no pressure to sign up."
+        }
+      ]
+    },
+    {
+      "type": "richText",
+      "heading": "Good to Know",
+      "body": [
+        "A few practical details can make your first visit feel easier. If you have a question before you arrive, our welcome team is happy to help."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Parking",
+      "tone": "success",
+      "text": "Guest parking is available near the main entrance. If you need accessible parking, follow the signs closest to the front doors."
+    },
+    {
+      "type": "callout",
+      "title": "Children's check-in",
+      "tone": "warning",
+      "text": "Families can check in children with a volunteer at the welcome desk before the service. Our team will explain the classrooms and answer any questions."
+    },
+    {
+      "type": "accordion",
+      "heading": "Frequently Asked Questions",
+      "items": [
+        {
+          "question": "What should I wear?",
+          "answer": "Whatever feels comfortable to you. You will see a range of styles, from casual to more dressed up."
+        },
+        {
+          "question": "How long is the service?",
+          "answer": "Sunday Worship typically lasts about an hour. You are welcome to stay afterward for conversation."
+        },
+        {
+          "question": "Where should I park?",
+          "answer": "Guest parking is available near the main entrance, with accessible spaces close to the front doors."
+        },
+        {
+          "question": "Can my children join me?",
+          "answer": "Yes. Children are welcome in the service, and children's programs are available. A volunteer can explain check-in when you arrive."
+        },
+        {
+          "question": "Do I need to be a member?",
+          "answer": "No. Everyone is welcome to visit, ask questions, and take part at their own pace."
+        },
+        {
+          "question": "What if I have accessibility needs?",
+          "answer": "Please contact us before your visit or speak with a greeter when you arrive so we can help make your time comfortable."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "We’ll save you a seat",
+      "text": "Join us this Sunday. We would be glad to meet you and help you feel at home.",
+      "buttons": [
+        {
+          "label": "Get Directions",
+          "href": "https://www.google.com/maps/search/?api=1&query=123%20Main%20Street%2C%20Springfield%2C%20IL%2062701"
+        },
+        {
+          "label": "Ask a Question",
+          "href": "/contact"
+        }
+      ]
+    }
+  ]
+}

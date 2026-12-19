@@ -1,0 +1,8 @@
+[
+  { "slug": "children", "name": "Children" },
+  { "slug": "youth", "name": "Youth" },
+  { "slug": "women", "name": "Women" },
+  { "slug": "men", "name": "Men" },
+  { "slug": "worship", "name": "Worship" },
+  { "slug": "outreach", "name": "Outreach" }
+]

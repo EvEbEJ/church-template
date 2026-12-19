@@ -1,0 +1,92 @@
+{
+  "slug": "about",
+  "variant": "visual",
+  "title": "About Us",
+  "subtitle": "Who we are, what we believe, and what God is teaching us together.",
+  "heroImage": "/images/community.jpg",
+  "heroImageAlt": "Members of the church community gathered together",
+  "heroImagePosition": "bottom",
+  "blocks": [
+    {
+      "type": "richText",
+      "body": [
+        "We are a community learning to follow Jesus and care for one another. Explore our beliefs, meet our people, and find stories and messages to share along the way."
+      ]
+    },
+    {
+      "type": "imageText",
+      "layout": "spacious",
+      "surface": "neutral",
+      "heading": "What We Believe",
+      "body": [
+        "Our convictions are shaped by Scripture, prayer, and a shared desire to live with grace, hope, and love for our neighbors."
+      ],
+      "image": "/images/church-building.jpg",
+      "imageAlt": "The welcoming entrance to Trinity Chapel",
+      "imagePosition": "left",
+      "link": {
+        "label": "Read our statement of faith",
+        "to": "/beliefs"
+      }
+    },
+    {
+      "type": "imageText",
+      "layout": "spacious",
+      "surface": "white",
+      "heading": "Who We Are",
+      "body": [
+        "Our church is made up of people from many walks of life, served by pastors, staff, and leaders who are glad to walk alongside the community."
+      ],
+      "image": "/images/ministry.jpg",
+      "imageAlt": "Church volunteers working together in a community ministry",
+      "imagePosition": "right",
+      "link": {
+        "label": "Meet our pastors and staff",
+        "to": "/staff"
+      }
+    },
+    {
+      "type": "imageText",
+      "layout": "spacious",
+      "surface": "primary",
+      "heading": "Sermons",
+      "body": [
+        "Each week, we share a message grounded in faith and everyday life. Recent sermons are available to watch or listen to whenever it works for you."
+      ],
+      "image": "/images/pastor-lee.jpg",
+      "imageAlt": "Pastor Lee, part of the Trinity Chapel pastoral team",
+      "imagePosition": "left",
+      "link": {
+        "label": "Browse recent sermons",
+        "to": "/sermons"
+      }
+    },
+    {
+      "type": "imageText",
+      "layout": "spacious",
+      "surface": "white",
+      "heading": "Blog",
+      "body": [
+        "Find reflections, church news, and words of encouragement from people in our church family."
+      ],
+      "image": "/images/worship.jpg",
+      "imageAlt": "People gathered together for worship at Trinity Chapel",
+      "imagePosition": "right",
+      "link": {
+        "label": "Read the blog",
+        "to": "/blog"
+      }
+    },
+    {
+      "type": "cta",
+      "heading": "Have a question?",
+      "text": "We would be glad to hear from you and help you find the information you need.",
+      "buttons": [
+        {
+          "label": "Contact Us",
+          "href": "/contact"
+        }
+      ]
+    }
+  ]
+}

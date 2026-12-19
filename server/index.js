@@ -1,0 +1,62 @@
+require('dotenv').config();
+const cors = require('cors');
+const express = require('express');
+const path = require('node:path');
+const infoRoutes = require('./routes/info');
+const givingRoutes = require('./routes/giving');
+const pageRoutes = require('./routes/pages');
+const listingRoutes = require('./routes/listings');
+const ministriesRoutes = require('./routes/ministries');
+const contactRoutes = require('./routes/contact');
+const prayerRoutes = require('./routes/prayer');
+
+const app = express();
+const port = process.env.PORT || 4000;
+const clientBuildDirectory = path.join(__dirname, '../client/dist');
+
+app.use(cors());
+app.use('/api/info', infoRoutes);
+app.use('/api/giving', givingRoutes);
+app.use('/api/pages', pageRoutes);
+app.use('/api/ministries', ministriesRoutes);
+app.use('/api/contact', express.json({ limit: '20kb' }), contactRoutes);
+app.use('/api/prayer', express.json({ limit: '20kb' }), prayerRoutes);
+app.use('/api', listingRoutes);
+app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
+
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(clientBuildDirectory));
+  app.get('*', (req, res, next) => {
+    if (path.extname(req.path)) {
+      return res.status(404).type('text/plain').send('Not found');
+    }
+    return res.sendFile(path.join(clientBuildDirectory, 'index.html'), (error) => {
+      if (error) next(error);
+    });
+  });
+}
+
+app.use((req, res) => res.status(404).json({ error: 'Not found' }));
+
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  const status = Number.isInteger(error.status) && error.status >= 400 && error.status < 600
+    ? error.status
+    : 500;
+  const message = error.type === 'entity.too.large'
+    ? 'The request body is too large.'
+    : error instanceof SyntaxError && Object.prototype.hasOwnProperty.call(error, 'body')
+      ? 'Please submit valid JSON.'
+      : status < 500
+        ? 'The request could not be completed.'
+        : 'An unexpected server error occurred.';
+  console.error('Request failed');
+  if (req.path === '/api' || req.path.startsWith('/api/')) {
+    return res.status(status).json({ error: message });
+  }
+  return res.status(status).type('text/plain').send(message);
+});
+
+app.listen(port, () => {
+  console.log(`Trinity Chapel API listening on port ${port}`);
+});

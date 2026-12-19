@@ -1,0 +1,85 @@
+{
+  "providerName": "Example Giving",
+  "givingUrl": "https://giving.example.com",
+  "manageGivingUrl": "https://giving.example.com/login",
+  "navLinkTarget": "page",
+  "headline": "Give",
+  "intro": "Your generosity helps our church care for neighbors, nurture faith, and serve our community. Thank you for being part of this work.",
+  "scripture": {
+    "text": "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.",
+    "reference": "2 Corinthians 9:7"
+  },
+  "securityNote": "Gifts are processed securely by our giving partner.",
+  "funds": [
+    {
+      "name": "General Fund",
+      "description": "Supports weekly ministry and church operations."
+    },
+    {
+      "name": "Community Care",
+      "description": "Provides practical support for neighbors in need."
+    },
+    {
+      "name": "Missions",
+      "description": "Supports local and global ministry partners."
+    },
+    {
+      "name": "Building Fund",
+      "description": "Helps care for and improve our shared spaces."
+    }
+  ],
+  "otherWays": {
+    "textToGive": {
+      "number": "(555) 010-2027",
+      "keyword": "GIVE"
+    },
+    "mail": {
+      "payableTo": "Trinity Chapel",
+      "address": [
+        "123 Main Street",
+        "Springfield, IL 62701"
+      ]
+    },
+    "inPerson": "During any Sunday service, or at the church office during office hours.",
+    "recurring": "Set up a weekly or monthly gift through our giving page.",
+    "assets": {
+      "description": "Stock, donor-advised fund, or other gifts.",
+      "contactEmail": "giving@trinitychapel.example"
+    },
+    "matching": "Many employers match charitable gifts. Check with your employer."
+  },
+  "transparency": {
+    "taxStatement": "Trinity Chapel is a tax-exempt organization. Gifts are tax-deductible to the extent allowed by law.",
+    "ein": "00-0000000",
+    "receipts": "Year-end giving statements are sent each January.",
+    "reportUrl": "",
+    "reportLabel": "View our annual report"
+  },
+  "contact": {
+    "name": "Church Office",
+    "email": "giving@trinitychapel.example",
+    "phone": "(555) 010-2027"
+  },
+  "faq": [
+    {
+      "question": "Is my gift tax-deductible?",
+      "answer": "Gifts are tax-deductible to the extent allowed by law. Please consult a tax professional about your individual circumstances."
+    },
+    {
+      "question": "How can I change or cancel a recurring gift?",
+      "answer": "Use the Manage my giving link to sign in to the giving provider and update or cancel your recurring gift."
+    },
+    {
+      "question": "How do I get a receipt?",
+      "answer": "The giving provider sends a confirmation after each gift, and year-end giving statements are sent each January."
+    },
+    {
+      "question": "Who should I contact if I have a problem with a gift?",
+      "answer": "Contact the church office using the details below and include the date and amount of the gift. Please do not send card or bank details."
+    },
+    {
+      "question": "Are processing fees optional?",
+      "answer": "The giving provider may offer an optional way to cover processing fees. Review the provider's page before submitting your gift."
+    }
+  ]
+}
