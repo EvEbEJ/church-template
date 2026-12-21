@@ -39,7 +39,7 @@ export default function SermonsSection() {
         )}
         {featured && (
           <>
-            <Reveal as="article" className="grid overflow-hidden rounded-2xl bg-neutral-100 lg:grid-cols-2">
+            <Reveal as="article" className="relative grid overflow-hidden rounded-2xl bg-neutral-100 lg:grid-cols-2">
               <img
                 alt="Trinity Chapel pastor speaking during a Sunday service"
                 className="h-full min-h-72 w-full object-cover lg:min-h-[25rem]"
@@ -50,20 +50,25 @@ export default function SermonsSection() {
                   Featured message · {formatDate(featured.date)}
                 </p>
                 <h3 className="mt-4 text-3xl font-bold leading-tight text-neutral-900 sm:text-4xl">
-                  {featured.title}
+                  <Link
+                    className="rounded after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary-700"
+                    to={`/sermons/${featured.slug}`}
+                  >
+                    {featured.title}
+                  </Link>
                 </h3>
                 <p className="mt-3 font-medium text-neutral-700">with {featured.speaker}</p>
                 <p className="mt-5 leading-relaxed text-neutral-700">{featured.summary}</p>
                 {featured.mediaUrl ? (
                   <Link
-                    className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-primary-900 px-6 py-3 font-medium text-neutral-100 transition hover:bg-primary-800"
+                    className="relative z-10 mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-primary-900 px-6 py-3 font-medium text-neutral-100 transition hover:bg-primary-800"
                     to={`/sermons/${featured.slug}`}
                   >
                     Watch / Listen
                   </Link>
                 ) : (
                   <a
-                    className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-primary-900 px-6 py-3 font-medium text-neutral-100 transition hover:bg-primary-800"
+                    className="relative z-10 mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-primary-900 px-6 py-3 font-medium text-neutral-100 transition hover:bg-primary-800"
                     href="/sermons"
                   >
                     Watch / Listen
@@ -77,12 +82,17 @@ export default function SermonsSection() {
                   animation="fade-up"
                   as="article"
                   delay={(index + 1) * 100}
-                  className="rounded-2xl border border-neutral-300 bg-neutral-100 p-6"
+                  className="relative rounded-2xl border border-neutral-300 bg-neutral-100 p-6"
                   key={sermon.slug}
                 >
                   <p className="text-sm font-medium text-primary-800">{formatDate(sermon.date)}</p>
                   <h3 className="mt-3 text-xl font-bold text-neutral-900">
-                    <Link className="rounded hover:text-primary-800" to={`/sermons/${sermon.slug}`}>{sermon.title}</Link>
+                    <Link
+                      className="rounded after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary-700 hover:text-primary-800"
+                      to={`/sermons/${sermon.slug}`}
+                    >
+                      {sermon.title}
+                    </Link>
                   </h3>
                   <p className="mt-2 text-neutral-700">{sermon.speaker}</p>
                 </Reveal>

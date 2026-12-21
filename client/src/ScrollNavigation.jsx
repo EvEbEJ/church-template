@@ -5,7 +5,7 @@ const ScrollNavigationContext = createContext(null);
 
 function scrollToTarget(target) {
   if (target === 'top') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     return;
   }
   document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -35,7 +35,7 @@ export function ScrollNavigationProvider({ children }) {
     }
 
     if (pathChanged) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
     return undefined;
   }, [pathname, pendingTarget]);

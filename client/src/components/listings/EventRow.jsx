@@ -7,7 +7,7 @@ export default function EventRow({ item }) {
   const { day, month } = getDateParts(item.date);
 
   return (
-    <article className="grid gap-5 rounded-2xl border border-neutral-300 bg-neutral-100 p-5 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-6">
+    <article className="relative grid gap-5 rounded-2xl border border-neutral-300 bg-neutral-100 p-5 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-6">
       <div aria-label={`${month} ${day}`} className="flex h-20 w-20 flex-col items-center justify-center rounded-xl bg-primary-200 text-primary-900">
         <span className="text-sm font-bold uppercase">{month}</span>
         <span className="text-3xl font-extrabold leading-none">{Number(day)}</span>
@@ -16,7 +16,7 @@ export default function EventRow({ item }) {
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-xl font-bold">
             <Link
-              className="rounded text-neutral-900 hover:text-primary-800"
+              className="rounded text-neutral-900 after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary-700 hover:text-primary-800"
               state={getDetailNavigationState(location)}
               to={`/events/${item.slug}`}
             >
@@ -36,7 +36,7 @@ export default function EventRow({ item }) {
       </div>
       {item.registrationUrl && (
         <a
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary-900 px-5 py-2 font-medium text-neutral-100 transition hover:bg-primary-800"
+          className="relative z-10 inline-flex min-h-11 items-center justify-center rounded-full bg-primary-900 px-5 py-2 font-medium text-neutral-100 transition hover:bg-primary-800"
           href={item.registrationUrl}
           rel="noreferrer"
           target="_blank"

@@ -66,14 +66,19 @@ export default function MinistriesSection() {
                 <Reveal
                   as="article"
                   delay={Math.min((index + 1) * 100, 400)}
-                  className={`rounded-2xl border border-neutral-300 bg-neutral-100 p-6 ${index === 2 ? 'md:hidden lg:block' : ''}`}
+                  className={`relative rounded-2xl border border-neutral-300 bg-neutral-100 p-6 ${index === 2 ? 'md:hidden lg:block' : ''}`}
                   key={event.slug}
                 >
                   <p className="text-sm font-medium text-primary-800">
                     {formatDate(event.date, { weekday: 'long', month: 'long', day: 'numeric' })}
                   </p>
                   <h4 className="mt-3 text-xl font-bold text-neutral-900">
-                    <Link className="rounded hover:text-primary-800" to={`/events/${event.slug}`}>{event.title}</Link>
+                    <Link
+                      className="rounded after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary-700 hover:text-primary-800"
+                      to={`/events/${event.slug}`}
+                    >
+                      {event.title}
+                    </Link>
                   </h4>
                   <p className="mt-3 text-neutral-700">
                     {event.startTime}{event.endTime ? `–${event.endTime}` : ''} <span aria-hidden="true">·</span> {event.location}
