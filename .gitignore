@@ -1,5 +1,8 @@
 node_modules/
 dist/
 server/.env
+server/var/
 server/data/submissions/
+*.sqlite*
+*.db*
 npm-debug.log*

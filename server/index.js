@@ -3,7 +3,7 @@ const cors = require('cors');
 const express = require('express');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { pool } = require('./db');
+const { openDatabase } = require('./db');
 const { runMigrations } = require('./scripts/migrate');
 const { createAdminRouter } = require('./routes/admin');
 const { findAdminSession, setNoIndexHeaders } = require('./utils/adminAuth');
@@ -18,7 +18,8 @@ const prayerRoutes = require('./routes/prayer');
 const app = express();
 const port = process.env.PORT || 4000;
 const clientBuildDirectory = path.join(__dirname, '../client/dist');
-const adminRouter = createAdminRouter(pool);
+const database = openDatabase();
+const adminRouter = createAdminRouter(database);
 
 app.use(cors());
 app.use('/api/admin', adminRouter);
@@ -38,7 +39,7 @@ if (process.env.NODE_ENV === 'production') {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       if (!isLoginPage) {
         try {
-          const admin = await findAdminSession(req, pool);
+          const admin = findAdminSession(req, database);
           if (!admin) return res.redirect(302, '/admin/login');
         } catch (error) {
           return next(error);
@@ -48,7 +49,7 @@ if (process.env.NODE_ENV === 'production') {
     }
 
     try {
-      const admin = await findAdminSession(req, pool);
+      const admin = findAdminSession(req, database);
       if (isLoginPage && admin) return res.redirect(302, '/admin');
       if (!isLoginPage && !admin) return res.redirect(302, '/admin/login');
       const html = await fs.readFile(path.join(clientBuildDirectory, 'index.html'), 'utf8');
@@ -91,14 +92,13 @@ app.use((error, req, res, next) => {
   return res.status(status).type('text/plain').send(message);
 });
 
-runMigrations(pool)
-  .then(() => {
-    app.listen(port, () => {
-      console.log(`Trinity Chapel API listening on port ${port}`);
-    });
-  })
-  .catch(async (error) => {
-    console.error('Could not start the server:', error.message);
-    await pool.end();
-    process.exitCode = 1;
+try {
+  runMigrations(database);
+  app.listen(port, () => {
+    console.log(`Trinity Chapel API listening on port ${port}`);
   });
+} catch (error) {
+  console.error('Could not start the server:', error.message);
+  database.close();
+  process.exitCode = 1;
+}

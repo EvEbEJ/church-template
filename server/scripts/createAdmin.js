@@ -1,7 +1,8 @@
 require('dotenv').config();
 const readline = require('node:readline');
-const { pool } = require('../db');
+const { openDatabase } = require('../db');
 const { hashPassword } = require('../utils/adminAuth');
+const database = openDatabase();
 
 function ask(question) {
   return new Promise((resolve) => {
@@ -61,10 +62,8 @@ async function createAdmin() {
   if (password !== confirmation) throw new Error('Passwords do not match.');
 
   const passwordHash = await hashPassword(password);
-  await pool.query(
-    'INSERT INTO admin_users (username, password_hash) VALUES ($1, $2)',
-    [username, passwordHash],
-  );
+  database.prepare('INSERT INTO admin_users (username, password_hash) VALUES (?, ?)')
+    .run(username, passwordHash);
   console.log(`Created admin account "${username}".`);
 }
 
@@ -73,4 +72,4 @@ createAdmin()
     console.error('Could not create admin account:', error.message);
     process.exitCode = 1;
   })
-  .finally(() => pool.end());
+  .finally(() => database.close());

@@ -67,17 +67,15 @@ function clearSessionCookie(production) {
   ].join('; ');
 }
 
-async function findAdminSession(req, database) {
+function findAdminSession(req, database) {
   const token = readSessionToken(req);
   if (!token) return null;
-  const result = await database.query(
+  return database.prepare(
     `SELECT users.id, users.username
        FROM admin_sessions AS sessions
        JOIN admin_users AS users ON users.id = sessions.admin_user_id
-      WHERE sessions.token_hash = $1 AND sessions.expires_at > NOW()`,
-    [hashSessionToken(token)],
-  );
-  return result.rows[0] || null;
+      WHERE sessions.token_hash = ? AND sessions.expires_at > ?`,
+  ).get(hashSessionToken(token), Math.floor(Date.now() / 1000)) || null;
 }
 
 function setNoIndexHeaders(req, res, next) {

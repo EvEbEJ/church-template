@@ -21,25 +21,11 @@ Copy the example server environment file:
 cp server/.env.example server/.env
 ```
 
-Install PostgreSQL for local development, create an empty database and a database user,
-then set `DATABASE_URL` in `server/.env` to that database's connection string. With a local
-PostgreSQL administrator account, the following creates a dedicated user and database:
-
-```bash
-createuser --pwprompt church_template
-createdb --owner=church_template church_template
-```
-
-For example, the connection string can be:
-
-```text
-DATABASE_URL=postgresql://church_template:<password>@localhost:5432/church_template
-```
-
-Keep the real connection string in the ignored `server/.env` file, or configure
-`DATABASE_URL` directly in your production host's environment. Use PostgreSQL in both
-development and production; production connection strings may include the provider's
-required TLS options. URL-encode reserved characters in the password.
+SQLite is used in both development and production; no database server or account is
+required. Set `DATABASE_PATH` in `server/.env` to the database file. The example setting
+`./var/church-template.sqlite3` resolves to `server/var/church-template.sqlite3`, outside
+the public and build folders and ignored by Git. You can use an absolute path for a
+persistent production volume.
 
 Apply the database migrations and create the first admin account:
 
@@ -50,7 +36,14 @@ npm run admin:create --workspace server
 
 The account command prompts for a username and a password without echoing the password.
 Passwords are stored as scrypt hashes. There are no default admin credentials or public
-account registration. The server also applies pending migrations during startup.
+account registration. The server also applies pending migrations during startup. All
+migrations are SQLite SQL files in `server/migrations/` and run transactionally.
+
+SQLite is configured with foreign-key enforcement, WAL journaling, and a 5-second busy
+timeout. Keep the database on a local persistent filesystem that supports SQLite locking;
+do not place it on an ephemeral filesystem or a network share that does not provide
+SQLite-compatible locking. In production, mount a durable volume and set `DATABASE_PATH`
+to a file on that mount. Backups are not a replacement for persistent storage.
 
 ## Run in development
 
@@ -84,9 +77,9 @@ server/
   controllers/                API request handlers
   data/                       JSON content for pages and listings
     pages/                    Individual content pages by slug
-  migrations/                 Ordered PostgreSQL schema migrations
+  migrations/                 Ordered SQLite schema migrations
   scripts/                    Migration runner and admin account setup
-  db.js                       PostgreSQL connection pool from DATABASE_URL
+  db.js                       SQLite connection configured by DATABASE_PATH
   routes/                     Express route definitions
   utils/listingQuery.js       Shared listing filters, sorting, facets, and pagination
 ```
@@ -268,18 +261,47 @@ server-side rendering or a prerender step in the future; SSR/prerendering is not
 
 The unlinked `/admin` area uses the same React application, but its login and workspace
 layout are separate from public navigation and styles. Express protects `/admin` routes
-and `/api/admin/*` endpoints with server-side PostgreSQL sessions. The session cookie is
-HTTP-only, SameSite strict, and Secure in production. Login attempts are rate-limited,
-state-changing authentication requests require a same-origin request, and admin responses
-include `noindex` directives. Add schema changes as numbered SQL files in
-`server/migrations/`; the migration runner applies each file once and records it in
-`schema_migrations`.
+and `/api/admin/*` endpoints with server-side SQLite sessions. The session cookie is
+HTTP-only, SameSite strict, and Secure in production. Session tokens are stored as SHA-256
+hashes in SQLite. Login attempts are rate-limited to five per IP in a 15-minute window,
+with rate-limit state stored in SQLite. State-changing authentication requests require a
+same-origin request, and admin responses include `noindex` directives. Add schema changes
+as numbered SQLite SQL files in `server/migrations/`; the migration runner applies each
+file once and records it in `schema_migrations`.
 
 The admin shell and authentication are the first phase only; content editing is not yet
 implemented. Public pages, their JSON data files, and existing API response formats remain
 unchanged. The current database stores admin accounts and sessions; future content
 management should add its schema through migrations while preserving the public API
-contracts.
+contracts. Store future JSON content in `TEXT` columns, parse it with `JSON.parse`, and
+validate its structure before inserting or updating it. SQLite columns should also use a
+`CHECK (json_valid(column_name))` constraint where applicable; do not store arbitrary or
+unvalidated JSON strings.
+
+### SQLite backup and restore
+
+Create a consistent online backup while the server is running by choosing a new destination
+file. With npm workspaces, put the workspace selector before the forwarded script argument:
+
+```bash
+npm run db:backup --workspace server -- /secure/backups/church-2026-12-26.sqlite3
+```
+
+The backup uses SQLite's online backup API, refuses to overwrite an existing file, and
+sets restrictive file permissions. Store backups on a separate secure persistent location
+and copy them off-host according to your retention policy. To restore, stop the app, keep
+a separate copy of the current database, and replace the configured database file with a
+verified backup. Remove stale `-wal` and `-shm` sidecars for the old database after
+stopping the app and before restoring. For example:
+
+```bash
+cp /secure/backups/church-2026-12-26.sqlite3 /path/on/persistent-volume/church-template.sqlite3
+```
+
+Set `DATABASE_PATH` to that restored path, then start the app. Do not copy a database while
+the app is running with ordinary file-copy commands; use `db:backup` so the WAL contents
+are included consistently. Ensure the production host preserves the `DATABASE_PATH`
+volume across deploys, restarts, and instance replacement.
 
 ## Contact and prayer requests
 
