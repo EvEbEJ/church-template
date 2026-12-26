@@ -21,6 +21,37 @@ Copy the example server environment file:
 cp server/.env.example server/.env
 ```
 
+Install PostgreSQL for local development, create an empty database and a database user,
+then set `DATABASE_URL` in `server/.env` to that database's connection string. With a local
+PostgreSQL administrator account, the following creates a dedicated user and database:
+
+```bash
+createuser --pwprompt church_template
+createdb --owner=church_template church_template
+```
+
+For example, the connection string can be:
+
+```text
+DATABASE_URL=postgresql://church_template:<password>@localhost:5432/church_template
+```
+
+Keep the real connection string in the ignored `server/.env` file, or configure
+`DATABASE_URL` directly in your production host's environment. Use PostgreSQL in both
+development and production; production connection strings may include the provider's
+required TLS options. URL-encode reserved characters in the password.
+
+Apply the database migrations and create the first admin account:
+
+```bash
+npm run migrate --workspace server
+npm run admin:create --workspace server
+```
+
+The account command prompts for a username and a password without echoing the password.
+Passwords are stored as scrypt hashes. There are no default admin credentials or public
+account registration. The server also applies pending migrations during startup.
+
 ## Run in development
 
 ```bash
@@ -29,7 +60,8 @@ npm run dev
 
 The Vite site is available at [http://localhost:5173](http://localhost:5173). Its `/api` requests are proxied to the Express API at [http://localhost:4000](http://localhost:4000).
 
-Set `PORT` in `server/.env` to change the API port. If you change it, also update the target in `client/vite.config.js`.
+Set `PORT` in `server/.env` to change the API port. If needed, set `VITE_API_TARGET` to
+the matching Express API origin for the Vite proxy and admin route checks.
 
 ## Project structure
 
@@ -45,12 +77,16 @@ client/
     hooks/useListing.js       Listing data fetching and URL-backed state
     hooks/useDetail.js        Detail data fetching with request cancellation
     utils/                    Date, detail navigation, video embed, and calendar helpers
+    admin/                    Admin login, workspace layout, and isolated styles
     api.js                    Frontend API helpers
     App.jsx                   Landing, listing, detail, and content routes
 server/
   controllers/                API request handlers
   data/                       JSON content for pages and listings
     pages/                    Individual content pages by slug
+  migrations/                 Ordered PostgreSQL schema migrations
+  scripts/                    Migration runner and admin account setup
+  db.js                       PostgreSQL connection pool from DATABASE_URL
   routes/                     Express route definitions
   utils/listingQuery.js       Shared listing filters, sorting, facets, and pagination
 ```
@@ -227,6 +263,23 @@ Example pages with the included placeholder data:
 The detail pages update Open Graph and Twitter metadata in the browser. Most social media
 crawlers do not execute client-side JavaScript, so rich link previews will require
 server-side rendering or a prerender step in the future; SSR/prerendering is not included.
+
+## Admin area
+
+The unlinked `/admin` area uses the same React application, but its login and workspace
+layout are separate from public navigation and styles. Express protects `/admin` routes
+and `/api/admin/*` endpoints with server-side PostgreSQL sessions. The session cookie is
+HTTP-only, SameSite strict, and Secure in production. Login attempts are rate-limited,
+state-changing authentication requests require a same-origin request, and admin responses
+include `noindex` directives. Add schema changes as numbered SQL files in
+`server/migrations/`; the migration runner applies each file once and records it in
+`schema_migrations`.
+
+The admin shell and authentication are the first phase only; content editing is not yet
+implemented. Public pages, their JSON data files, and existing API response formats remain
+unchanged. The current database stores admin accounts and sessions; future content
+management should add its schema through migrations while preserving the public API
+contracts.
 
 ## Contact and prayer requests
 

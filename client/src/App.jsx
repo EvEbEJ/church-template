@@ -16,6 +16,7 @@ import { ScrollNavigationProvider } from './ScrollNavigation.jsx';
 import { listings } from './config/listings.js';
 import { details } from './config/details.js';
 import { GivingConfigProvider } from './hooks/useGivingConfig.jsx';
+import AdminLayout, { AdminGate, AdminLogin } from './admin/AdminApp.jsx';
 
 function LandingPage() {
   return (
@@ -65,6 +66,8 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/*" element={<AdminGate><AdminLayout /></AdminGate>} />
       <Route path="/sermons/:slug" element={<DetailPage config={details.sermons} />} />
       <Route path="/blog/:slug" element={<DetailPage config={details.posts} />} />
       <Route path="/events/:slug" element={<DetailPage config={details.events} />} />

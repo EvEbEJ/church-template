@@ -1,7 +1,12 @@
 require('dotenv').config();
 const cors = require('cors');
 const express = require('express');
+const fs = require('node:fs/promises');
 const path = require('node:path');
+const { pool } = require('./db');
+const { runMigrations } = require('./scripts/migrate');
+const { createAdminRouter } = require('./routes/admin');
+const { findAdminSession, setNoIndexHeaders } = require('./utils/adminAuth');
 const infoRoutes = require('./routes/info');
 const givingRoutes = require('./routes/giving');
 const pageRoutes = require('./routes/pages');
@@ -13,8 +18,10 @@ const prayerRoutes = require('./routes/prayer');
 const app = express();
 const port = process.env.PORT || 4000;
 const clientBuildDirectory = path.join(__dirname, '../client/dist');
+const adminRouter = createAdminRouter(pool);
 
 app.use(cors());
+app.use('/api/admin', adminRouter);
 app.use('/api/info', infoRoutes);
 app.use('/api/giving', givingRoutes);
 app.use('/api/pages', pageRoutes);
@@ -25,6 +32,33 @@ app.use('/api', listingRoutes);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
 if (process.env.NODE_ENV === 'production') {
+  app.use('/admin', async (req, res, next) => {
+    setNoIndexHeaders(req, res);
+    const isLoginPage = req.path.replace(/\/+$/, '') === '/login';
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      if (!isLoginPage) {
+        try {
+          const admin = await findAdminSession(req, pool);
+          if (!admin) return res.redirect(302, '/admin/login');
+        } catch (error) {
+          return next(error);
+        }
+      }
+      return res.status(405).type('text/plain').send('Method not allowed');
+    }
+
+    try {
+      const admin = await findAdminSession(req, pool);
+      if (isLoginPage && admin) return res.redirect(302, '/admin');
+      if (!isLoginPage && !admin) return res.redirect(302, '/admin/login');
+      const html = await fs.readFile(path.join(clientBuildDirectory, 'index.html'), 'utf8');
+      return res.type('html').send(
+        html.replace('</head>', '<meta name="robots" content="noindex, nofollow" />\n</head>'),
+      );
+    } catch (error) {
+      return next(error);
+    }
+  });
   app.use(express.static(clientBuildDirectory));
   app.get('*', (req, res, next) => {
     if (path.extname(req.path)) {
@@ -57,6 +91,14 @@ app.use((error, req, res, next) => {
   return res.status(status).type('text/plain').send(message);
 });
 
-app.listen(port, () => {
-  console.log(`Trinity Chapel API listening on port ${port}`);
-});
+runMigrations(pool)
+  .then(() => {
+    app.listen(port, () => {
+      console.log(`Trinity Chapel API listening on port ${port}`);
+    });
+  })
+  .catch(async (error) => {
+    console.error('Could not start the server:', error.message);
+    await pool.end();
+    process.exitCode = 1;
+  });
