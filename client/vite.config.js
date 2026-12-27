@@ -56,7 +56,7 @@ export default defineConfig({
   plugins: [react(), protectAdminRoutes()],
   server: {
     proxy: {
-      '/api': apiTarget,
+      '/api': { target: apiTarget, changeOrigin: false },
     },
   },
 });

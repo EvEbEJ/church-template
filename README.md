@@ -1,6 +1,6 @@
 # Trinity Chapel Website
 
-A responsive, data-driven church website built with React, Vite, Tailwind CSS, and an Express API. It includes a landing page, reusable content pages, and shared listing pages for sermons, blog posts, events, and staff. Placeholder content lives in `server/data/` so it is easy to replace or later move to a database.
+A responsive, data-driven church website built with React, Vite, Tailwind CSS, and an Express API. It includes a landing page, reusable content pages, and shared listing pages for sermons, blog posts, events, and staff. Sermons and blog posts are managed in SQLite; the JSON files provide repeatable initial content. Other placeholder content lives in `server/data/`.
 
 ## Requirements
 
@@ -87,8 +87,8 @@ server/
 The four listing routes (`/sermons`, `/blog`, `/events`, and `/staff`) use the shared
 `ListingPage` component, with per-type settings in `client/src/config/listings.js` and
 type-specific cards in `client/src/components/listings/`. Listing search, filters, sort,
-and pagination are synchronized with the URL. The landing page and listing pages read from
-the same sermon and event data files. Sermon, blog, and event detail routes use the shared
+and pagination are synchronized with the URL. The landing page, listings, facets, and details read published sermons and posts from SQLite
+and events from their JSON data file. Sermon, blog, and event detail routes use the shared
 `DetailPage` component and settings in `client/src/config/details.js`.
 Ministry category cards link to events filtered by category; Sunday Worship is listed with
 service times rather than in the events collection.
@@ -157,8 +157,10 @@ configuration request fails.
 
 ## Data-driven content pages
 
-Content pages are served by `GET /api/pages/:slug` and rendered at `/:slug`. Add a JSON file at
-`server/data/pages/<slug>.json`; its `slug` must use lowercase letters, numbers, and hyphens. Choose
+Content pages are served by `GET /api/pages/:slug` and rendered at `/:slug`. The four
+documents in `server/data/pages/` seed the SQLite page store; the admin editor can update
+their text without changing the page structure. New pages are not yet creatable in admin.
+For a seed document, `slug` must use lowercase letters, numbers, and hyphens. Choose
 `editorial`, `visual`, or `guide` for `variant`, then provide a `title`, `subtitle`, and `blocks` array.
 `heroImage` and `heroImageAlt` are optional page-level fields. The visual variant uses them for its
 full-width hero; the guide variant displays a smaller banner. Set `heroImagePosition` to `bottom` to
@@ -185,14 +187,21 @@ Sample pages:
 - [Plan Your Visit](http://localhost:5173/plan-your-visit) — guide
 - [About Us](http://localhost:5173/about) — visual
 
-About Us is a normal data-driven content page defined in `server/data/pages/about.json`. Add a section by adding an `imageText` block to its `blocks` array; reorder sections by moving their block objects in that array. Each section can have an optional `link` with a visible `label` and destination `to`. Internal paths use client-side navigation; external destinations open as ordinary links.
+About Us is a normal data-driven content page initially defined in
+`server/data/pages/about.json`. Page files are imported once when missing; the importer
+does not overwrite database edits. Use `/admin/pages` to save text as a draft, preview it,
+and publish it. The editor does not expose page variants, block types/order, layout,
+surfaces, images, or link destinations. To change page structure, edit the seed JSON and
+apply the change through a deliberate code/data update rather than the admin editor.
+Internal paths use client-side navigation; external destinations open as ordinary links.
 
 ## Listing pages
 
 The shared listing pages are available at [Sermons](http://localhost:5173/sermons),
 [Blog](http://localhost:5173/blog), [Events](http://localhost:5173/events), and
-[Staff](http://localhost:5173/staff). Their data lives in one JSON array per type under
-`server/data/`: `sermons.json`, `posts.json`, `events.json`, and `staff.json`.
+[Staff](http://localhost:5173/staff). Sermons and posts are stored in SQLite and initially
+imported from `server/data/sermons.json` and `server/data/posts.json`; events and staff
+remain in `server/data/events.json` and `server/data/staff.json`.
 These are functional listing pages. Individual items are available at
 `/sermons/:slug`, `/blog/:slug`, and `/events/:slug`.
 
@@ -210,7 +219,8 @@ Sermons, posts, and events share `slug`, `title`, ISO date-only `date`, `summary
 `series`, `speaker`, `year`, `when` (`upcoming` or `past`, events only), and `sort`
 (`newest` or `oldest`). It returns `{ items, total, page, pageSize, totalPages, facets }`;
 facets are calculated from the full dataset. Staff ignores filters and pagination and is
-returned in `order`. `client/src/hooks/useListing.js` handles the API request, aborts stale
+returned in `order`. Draft sermons and posts are excluded from public listings and facets.
+`client/src/hooks/useListing.js` handles the API request, aborts stale
 requests when query state changes, and keeps the query string in sync.
 
 To add a listing type, add its data array under `server/data/`, register the type in
@@ -242,10 +252,11 @@ Sermon detail fields include `videoUrl` (YouTube or Vimeo), `audioUrl`, `notesUr
 `whatToBring` (string array). The event page can download a calendar `.ics` file and adds
 a weekly recurrence rule when `recurring` indicates a weekly event.
 
-To add a detail item, add it to the matching array in `server/data/sermons.json`,
-`posts.json`, or `events.json`; include a valid slug and any desired body blocks. The API
-uses the same local JSON arrays as the listing pages, so no additional endpoint setup is
-needed. Detail page types are configured in `client/src/config/details.js`.
+Create and edit sermons and posts in ``/admin/sermons` and `/admin/posts`. New items begin
+as drafts; use Publish to make an item public. Editing never changes its slug. Deletion
+uses a retained database tombstone so later imports cannot restore deleted items. Events
+remain in `server/data/events.json`; include a valid slug and any desired body blocks.
+Detail page types are configured in `client/src/config/details.js`.
 
 Example pages with the included placeholder data:
 
@@ -269,14 +280,61 @@ same-origin request, and admin responses include `noindex` directives. Add schem
 as numbered SQLite SQL files in `server/migrations/`; the migration runner applies each
 file once and records it in `schema_migrations`.
 
-The admin shell and authentication are the first phase only; content editing is not yet
-implemented. Public pages, their JSON data files, and existing API response formats remain
-unchanged. The current database stores admin accounts and sessions; future content
-management should add its schema through migrations while preserving the public API
-contracts. Store future JSON content in `TEXT` columns, parse it with `JSON.parse`, and
-validate its structure before inserting or updating it. SQLite columns should also use a
-`CHECK (json_valid(column_name))` constraint where applicable; do not store arbitrary or
-unvalidated JSON strings.
+The admin workspace manages the four existing content pages, sermons, and blog posts. Its
+API requires an authenticated session for reads and writes, and same-origin checks for every
+content change. Page drafts are visible only through the authenticated admin preview;
+public page reads and the page index continue to serve published content in their original
+response formats. Sermon and post drafts never appear in public listings, details, related
+items, previous/next navigation, facets, or landing-page selections. Public listing and
+detail response shapes are unchanged.
+
+Migration `002_content_items.sql` stores each record's fields as validated JSON text with
+SQLite `json_valid` checks and a unique `(type, slug)` key. On startup, the server imports
+missing records from `server/data/sermons.json` and `server/data/posts.json`. To repeat the
+import manually after adding JSON records, run:
+
+```bash
+npm run content:import --workspace server
+```
+
+The import is safe to repeat: it inserts missing records only, never overwrites existing
+admin edits, and never revives deleted records. Existing JSON records are imported as
+published; create future drafts in the admin workspace.
+
+`richText.body` continues to support its original plain paragraph strings. A paragraph
+may instead use structured inline nodes:
+
+```json
+{
+  "type": "paragraph",
+  "children": [
+    { "text": "Bold and italic", "bold": true, "italic": true },
+    { "text": " with a link", "href": "/sermons/hope-for-the-journey" }
+  ]
+}
+```
+
+Only bold, italic, and links are supported. Links must be HTTPS URLs without credentials
+or same-site paths beginning with one `/`; protocol-relative paths, backslashes, control
+characters, and empty links are rejected. Content is rendered as React elements rather
+than HTML. The admin editor applies the same restrictions and pastes plain text.
+
+Migration `003_editable_pages.sql` stores each page's published and optional draft
+documents as JSON text with SQLite `json_valid` checks. On startup, missing page records
+are imported from `server/data/pages/`. Re-run that insert-only import after adding a new
+seed page:
+
+```bash
+npm run pages:import --workspace server
+```
+
+Page text updates are restricted to existing text fields and validated on the server. The
+published document remains unchanged until Publish; the preview route requires an admin
+session and is marked `noindex`. This phase covers only the existing JSON-backed pages;
+landing, contact, and giving page editing remains deferred for separate approval.
+
+Run the API and client checks with `npm test --workspace server` and
+`npm run build --workspace client`.
 
 ### SQLite backup and restore
 

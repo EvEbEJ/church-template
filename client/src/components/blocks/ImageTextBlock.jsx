@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Paragraphs from './Paragraphs.jsx';
 
 export default function ImageTextBlock({ block, id, variant }) {
   const imageOnRight = block.imagePosition === 'right';
@@ -27,7 +28,7 @@ export default function ImageTextBlock({ block, id, variant }) {
           </h2>
         )}
         <div className="mt-5 space-y-4 text-lg leading-relaxed text-neutral-800">
-          {block.body.map((paragraph, index) => <p key={`${index}-${paragraph}`}>{paragraph}</p>)}
+          <Paragraphs paragraphs={block.body} />
         </div>
         {block.link && (
           <ImageTextLink link={block.link} />

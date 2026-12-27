@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import './admin.css';
 
 async function getSession(signal) {
@@ -155,6 +155,7 @@ export default function AdminLayout() {
   const [logoutError, setLogoutError] = useState('');
   const [loggingOut, setLoggingOut] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useNoIndexTitle('Admin dashboard | Trinity Chapel');
   async function logout() {
@@ -187,13 +188,35 @@ export default function AdminLayout() {
         </a>
         <nav aria-label="Admin navigation" className="admin-nav">
           <span className="admin-nav__section">Workspace</span>
-          <a aria-current="page" className="admin-nav__item admin-nav__item--active" href="/admin">
+          <Link
+            aria-current={location.pathname === '/admin' ? 'page' : undefined}
+            className={`admin-nav__item ${location.pathname === '/admin' ? 'admin-nav__item--active' : ''}`}
+            to="/admin"
+          >
             <span aria-hidden="true">⌂</span> Overview
-          </a>
+          </Link>
           <span className="admin-nav__section">Content</span>
-          <button className="admin-nav__item" disabled type="button"><span aria-hidden="true">▤</span> Pages</button>
-          <button className="admin-nav__item" disabled type="button"><span aria-hidden="true">▶</span> Sermons</button>
-          <button className="admin-nav__item" disabled type="button"><span aria-hidden="true">✎</span> Blog posts</button>
+          <Link
+            aria-current={location.pathname.startsWith('/admin/pages') ? 'page' : undefined}
+            className={`admin-nav__item ${location.pathname.startsWith('/admin/pages') ? 'admin-nav__item--active' : ''}`}
+            to="/admin/pages"
+          >
+            <span aria-hidden="true">▤</span> Pages
+          </Link>
+          <Link
+            aria-current={location.pathname.startsWith('/admin/sermons') ? 'page' : undefined}
+            className={`admin-nav__item ${location.pathname.startsWith('/admin/sermons') ? 'admin-nav__item--active' : ''}`}
+            to="/admin/sermons"
+          >
+            <span aria-hidden="true">▶</span> Sermons
+          </Link>
+          <Link
+            aria-current={location.pathname.startsWith('/admin/posts') ? 'page' : undefined}
+            className={`admin-nav__item ${location.pathname.startsWith('/admin/posts') ? 'admin-nav__item--active' : ''}`}
+            to="/admin/posts"
+          >
+            <span aria-hidden="true">✎</span> Blog posts
+          </Link>
         </nav>
         <div className="admin-sidebar__footer">
           <span className="admin-avatar" aria-hidden="true">TC</span>
@@ -211,38 +234,9 @@ export default function AdminLayout() {
             {loggingOut ? 'Signing out…' : 'Sign out'}
           </button>
         </header>
-        <section className="admin-content" aria-labelledby="admin-page-heading">
-          <p className="admin-eyebrow">Workspace</p>
-          <h1 id="admin-page-heading">Welcome to your admin area</h1>
-          <p className="admin-content__intro">Manage your church website from one place.</p>
-          {logoutError && <p className="admin-alert" role="alert">{logoutError}</p>}
-          <div className="admin-welcome-card">
-            <div className="admin-welcome-card__icon" aria-hidden="true">✦</div>
-            <div>
-              <h2>Your content workspace</h2>
-              <p>The page, sermon, and blog editing tools will be added in a later phase.</p>
-            </div>
-          </div>
-          <div className="admin-card-grid" aria-label="Content areas">
-            <article className="admin-card">
-              <span className="admin-card__icon" aria-hidden="true">▤</span>
-              <h2>Pages</h2>
-              <p>Update page text, images, and sections.</p>
-              <span className="admin-card__status">Coming soon</span>
-            </article>
-            <article className="admin-card">
-              <span className="admin-card__icon" aria-hidden="true">▶</span>
-              <h2>Sermons</h2>
-              <p>Manage sermon details and media links.</p>
-              <span className="admin-card__status">Coming soon</span>
-            </article>
-            <article className="admin-card">
-              <span className="admin-card__icon" aria-hidden="true">✎</span>
-              <h2>Blog posts</h2>
-              <p>Create and update church news and reflections.</p>
-              <span className="admin-card__status">Coming soon</span>
-            </article>
-          </div>
+        {logoutError && <p className="admin-alert admin-main-alert" role="alert">{logoutError}</p>}
+        <section className="admin-content">
+          <Outlet />
         </section>
       </main>
     </div>

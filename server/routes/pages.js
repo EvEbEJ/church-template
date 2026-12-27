@@ -1,9 +1,13 @@
 const express = require('express');
-const { getPage, getPages } = require('../controllers/pagesController');
+const { createPagesController } = require('../controllers/pagesController');
 
-const router = express.Router();
+function createPagesRouter(database) {
+  const router = express.Router();
+  const { getPage, getPages } = createPagesController(database);
 
-router.get('/', getPages);
-router.get('/:slug', getPage);
+  router.get('/', getPages);
+  router.get('/:slug', getPage);
+  return router;
+}
 
-module.exports = router;
+module.exports = { createPagesRouter };

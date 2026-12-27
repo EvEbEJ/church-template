@@ -88,12 +88,30 @@ test('SQLite migrations are repeatable and enforce relational constraints', (t) 
   const database = openDatabase(path.join(directory, 'app.sqlite3'));
   t.after(() => database.close());
 
-  assert.deepEqual(runMigrations(database), ['001_admin_auth.sql']);
+  assert.deepEqual(runMigrations(database), [
+    '001_admin_auth.sql',
+    '002_content_items.sql',
+    '003_editable_pages.sql',
+  ]);
   assert.deepEqual(runMigrations(database), []);
   assert.throws(
     () => database.prepare('INSERT INTO admin_sessions (token_hash, admin_user_id, expires_at) VALUES (?, ?, ?)')
       .run(Buffer.alloc(32), 999, 0),
     /FOREIGN KEY constraint failed/,
+  );
+  assert.throws(
+    () => database.prepare(`
+      INSERT INTO content_items (type, slug, status, source, content_json)
+      VALUES ('sermons', 'bad-json', 'draft', 'admin', '{')
+    `).run(),
+    /CHECK constraint failed/,
+  );
+  assert.throws(
+    () => database.prepare(`
+      INSERT INTO editable_pages (slug, published_json)
+      VALUES ('bad-json', '{')
+    `).run(),
+    /CHECK constraint failed/,
   );
 });
 
@@ -192,6 +210,199 @@ test('real SQLite auth survives restart, rate limits logins, and supports online
     authenticated: true,
     user: { username: 'editor' },
   });
+
+  const publicPages = await fetch(`${origin}/api/pages`);
+  const pageIndex = await publicPages.json();
+  assert.equal(publicPages.status, 200);
+  assert.deepEqual(pageIndex, [
+    { slug: 'about', title: 'About Us' },
+    { slug: 'beliefs', title: 'What We Believe' },
+    { slug: 'ministries', title: 'Find Your Place' },
+    { slug: 'plan-your-visit', title: 'Plan Your Visit' },
+  ]);
+  const pageBeforeDraft = await fetch(`${origin}/api/pages/about`).then((response) => response.json());
+  const adminPage = await request('/pages/about', { headers: { Cookie: cookie } });
+  const adminPageResult = await adminPage.json();
+  assert.equal(adminPage.status, 200);
+  assert.equal(adminPageResult.status, 'published');
+  assert.ok(adminPageResult.fields.some((field) => field.label === 'Block 2 · Link label'));
+  assert.equal((await fetch(`${origin}/api/admin/pages/about/preview`)).status, 401);
+
+  const noOriginPageSave = await request('/pages/about/draft', {
+    method: 'PUT',
+    headers: { Cookie: cookie, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { '["title"]': 'Not allowed' } }),
+  });
+  assert.equal(noOriginPageSave.status, 403);
+  const invalidLayoutChange = await request('/pages/about/draft', {
+    method: 'PUT',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { '["variant"]': 'guide' } }),
+  });
+  assert.equal(invalidLayoutChange.status, 400);
+
+  const pageFields = Object.fromEntries(
+    adminPageResult.fields.map(({ id, value }) => [id, value]),
+  );
+  pageFields['["title"]'] = 'Admin Draft About';
+  pageFields['["blocks",0,"body",0]'] = 'Text saved in a page draft.';
+  const savePageDraft = await request('/pages/about/draft', {
+    method: 'PUT',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: pageFields }),
+  });
+  const pageDraftResult = await savePageDraft.json();
+  assert.equal(savePageDraft.status, 200);
+  assert.equal(pageDraftResult.status, 'draft');
+  assert.equal(pageDraftResult.page.title, 'Admin Draft About');
+  assert.deepEqual(pageDraftResult.page.blocks.map((block) => block.type), pageBeforeDraft.blocks.map((block) => block.type));
+  const publicDuringDraft = await fetch(`${origin}/api/pages/about`).then((response) => response.json());
+  assert.equal(publicDuringDraft.title, pageBeforeDraft.title);
+  assert.equal(publicDuringDraft.blocks[0].body[0], pageBeforeDraft.blocks[0].body[0]);
+  const pagePreviewResponse = await request('/pages/about/preview', { headers: { Cookie: cookie } });
+  const pagePreview = await pagePreviewResponse.json();
+  assert.equal(pagePreviewResponse.status, 200);
+  assert.equal(pagePreview.page.title, 'Admin Draft About');
+  assert.equal(pagePreview.page.blocks[0].body[0], 'Text saved in a page draft.');
+
+  const { importLegacyPages } = require('../scripts/importPages');
+  assert.equal(importLegacyPages(database), 0);
+  const preservedPageDraft = await request('/pages/about', { headers: { Cookie: cookie } }).then((response) => response.json());
+  assert.equal(preservedPageDraft.page.title, 'Admin Draft About');
+
+  const noOriginPublish = await request('/pages/about/publish', {
+    method: 'POST',
+    headers: { Cookie: cookie, 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  assert.equal(noOriginPublish.status, 403);
+  const publishPage = await request('/pages/about/publish', {
+    method: 'POST',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  assert.equal(publishPage.status, 200);
+  const publicAfterPublish = await fetch(`${origin}/api/pages/about`).then((response) => response.json());
+  const indexAfterPublish = await fetch(`${origin}/api/pages`).then((response) => response.json());
+  assert.equal(publicAfterPublish.title, 'Admin Draft About');
+  assert.equal(publicAfterPublish.blocks[0].body[0], 'Text saved in a page draft.');
+  assert.equal(indexAfterPublish[0].title, 'Admin Draft About');
+  assert.equal(importLegacyPages(database), 0);
+  assert.equal(
+    (await fetch(`${origin}/api/pages/about`).then((response) => response.json())).title,
+    'Admin Draft About',
+  );
+  assert.equal((await request('/pages/about/preview', { headers: { Cookie: cookie } })).status, 404);
+
+  const draft = {
+    slug: 'admin-created-draft',
+    title: 'Admin Created Draft',
+    date: '2026-12-12',
+    summary: 'A draft that should stay private.',
+    image: '/images/worship.jpg',
+    imageAlt: 'A church gathering',
+    category: 'Private draft category',
+    tags: ['hope'],
+    speaker: 'Editor',
+    scripture: 'John 1:1',
+    mediaType: 'video',
+    mediaUrl: '/sermons/admin-created-draft',
+    body: [{
+      type: 'richText',
+      heading: 'Formatted',
+      body: [{
+        type: 'paragraph',
+        children: [
+          { text: 'bold', bold: true },
+          { text: ' italic', italic: true },
+          { text: ' link', href: 'https://example.com/sermon' },
+        ],
+      }],
+    }],
+  };
+  const noOrigin = await request('/content/sermons', {
+    method: 'POST',
+    headers: { Cookie: cookie, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content: draft, status: 'draft' }),
+  });
+  assert.equal(noOrigin.status, 403);
+
+  const createDraft = await request('/content/sermons', {
+    method: 'POST',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content: draft, status: 'draft' }),
+  });
+  assert.equal(createDraft.status, 201);
+  assert.deepEqual((await createDraft.json()).item.body, draft.body);
+
+  const publicDraftListing = await fetch(`${origin}/api/sermons?category=Private%20draft%20category`);
+  const publicDraftResult = await publicDraftListing.json();
+  assert.equal(publicDraftResult.total, 0);
+  assert.deepEqual(publicDraftResult.facets.categories.includes('Private draft category'), false);
+  assert.equal((await fetch(`${origin}/api/sermons/${draft.slug}`)).status, 404);
+  const publicBeforePublish = await fetch(`${origin}/api/sermons/hope-for-the-journey`);
+  const beforePublishDetail = await publicBeforePublish.json();
+  assert.equal(beforePublishDetail.related.some((item) => item.slug === draft.slug), false);
+  assert.notEqual(beforePublishDetail.prev?.slug, draft.slug);
+
+  const reopenDraft = await request(`/content/sermons/${draft.slug}`, { headers: { Cookie: cookie } });
+  const reopened = await reopenDraft.json();
+  assert.equal(reopenDraft.status, 200);
+  assert.deepEqual(reopened.item.body, draft.body);
+
+  const publishDraft = await request(`/content/sermons/${draft.slug}`, {
+    method: 'PUT',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content: draft, status: 'published' }),
+  });
+  assert.equal(publishDraft.status, 200);
+  const publicDetail = await fetch(`${origin}/api/sermons/${draft.slug}`);
+  const detail = await publicDetail.json();
+  assert.equal(publicDetail.status, 200);
+  assert.deepEqual(detail.item.body, draft.body);
+  assert.ok(Object.hasOwn(detail, 'related'));
+  assert.ok(Object.hasOwn(detail, 'prev'));
+  assert.ok(Object.hasOwn(detail, 'next'));
+
+  const invalidLink = {
+    ...draft,
+    slug: 'invalid-link-draft',
+    body: [{
+      type: 'richText',
+      body: [{ type: 'paragraph', children: [{ text: 'unsafe', href: '//evil.example' }] }],
+    }],
+  };
+  const rejectUnsafeLink = await request('/content/sermons', {
+    method: 'POST',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content: invalidLink, status: 'draft' }),
+  });
+  assert.equal(rejectUnsafeLink.status, 400);
+  assert.ok((await rejectUnsafeLink.json()).fields.body);
+
+  const updateImported = await request('/content/sermons/hope-for-the-journey', {
+    method: 'PUT',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      content: { ...require('../data/sermons.json')[0], title: 'Admin edit survives import' },
+      status: 'published',
+    }),
+  });
+  assert.equal(updateImported.status, 200);
+  const { importLegacyContent } = require('../scripts/importContent');
+  assert.equal(importLegacyContent(database), 0);
+  const editedImported = await request('/content/sermons/hope-for-the-journey', { headers: { Cookie: cookie } });
+  assert.equal((await editedImported.json()).item.title, 'Admin edit survives import');
+
+  const deleteImported = await request('/content/sermons/hope-for-the-journey', {
+    method: 'DELETE',
+    headers: { Cookie: cookie, Origin: origin, 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+  assert.equal(deleteImported.status, 204);
+  assert.equal(importLegacyContent(database), 0);
+  assert.equal((await request('/content/sermons/hope-for-the-journey', { headers: { Cookie: cookie } })).status, 404);
+  assert.equal((await fetch(`${origin}/api/sermons/hope-for-the-journey`)).status, 404);
 
   const logout = await request('/auth/logout', {
     method: 'POST',

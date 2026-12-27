@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getPage, useApi } from '../api.js';
+import { getAdminPagePreview, getPage, useApi } from '../api.js';
 import Footer from './Footer.jsx';
 import Navbar from './Navbar.jsx';
 import BlockRenderer from './blocks/BlockRenderer.jsx';
@@ -135,10 +135,13 @@ function PageContents({ page, variant, headings, activeId, onNavigate }) {
   );
 }
 
-export default function ContentPage() {
+export default function ContentPage({ adminPreview = false }) {
   const { slug = '' } = useParams();
   const [retryCount, setRetryCount] = useState(0);
-  const fetchPage = useCallback((signal) => getPage(slug, signal), [retryCount, slug]);
+  const fetchPage = useCallback(
+    (signal) => adminPreview ? getAdminPagePreview(slug, signal) : getPage(slug, signal),
+    [adminPreview, retryCount, slug],
+  );
   const { data: page, error, loading } = useApi(fetchPage);
   const [activeId, setActiveId] = useState('');
   const variant = ['editorial', 'visual', 'guide'].includes(page?.variant) ? page.variant : 'editorial';
@@ -155,7 +158,7 @@ export default function ContentPage() {
   useEffect(() => {
     if (!page) return undefined;
     const previousTitle = document.title;
-    document.title = `${page.title} | Trinity Chapel`;
+    document.title = `${adminPreview ? 'Preview: ' : ''}${page.title} | Trinity Chapel`;
     let description = document.querySelector('meta[name="description"]');
     const createdDescription = !description;
     const previousDescription = description?.content;
@@ -173,7 +176,24 @@ export default function ContentPage() {
         description.content = previousDescription;
       }
     };
-  }, [page]);
+  }, [adminPreview, page]);
+
+  useEffect(() => {
+    if (!adminPreview) return undefined;
+    let robots = document.head.querySelector('meta[name="robots"]');
+    const created = !robots;
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      document.head.append(robots);
+    }
+    const previous = robots.content;
+    robots.content = 'noindex, nofollow';
+    return () => {
+      if (created) robots.remove();
+      else robots.content = previous;
+    };
+  }, [adminPreview]);
 
   useEffect(() => {
     if (!headings.length) return undefined;
@@ -202,6 +222,14 @@ export default function ContentPage() {
   return (
     <div className="min-h-screen bg-neutral-100">
       <Navbar />
+      {adminPreview && (
+        <aside className="border-b border-primary-300 bg-primary-100 px-5 py-3 text-center text-sm font-medium text-primary-900">
+          Draft preview · Not visible to the public ·{' '}
+          <a className="underline underline-offset-2" href={`/admin/pages/${encodeURIComponent(slug)}`}>
+            Return to editor
+          </a>
+        </aside>
+      )}
       <main>
         {loading && <ContentLoadingState />}
         {!loading && error && (

@@ -17,6 +17,8 @@ import { listings } from './config/listings.js';
 import { details } from './config/details.js';
 import { GivingConfigProvider } from './hooks/useGivingConfig.jsx';
 import AdminLayout, { AdminGate, AdminLogin } from './admin/AdminApp.jsx';
+import AdminContentEditor, { AdminContentList, AdminHome } from './admin/ContentManager.jsx';
+import { AdminPageEditor, AdminPagesList } from './admin/PageManager.jsx';
 
 function LandingPage() {
   return (
@@ -67,7 +69,21 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/admin/*" element={<AdminGate><AdminLayout /></AdminGate>} />
+      <Route
+        path="/admin/pages/:slug/preview"
+        element={<AdminGate><ContentPage adminPreview /></AdminGate>}
+      />
+      <Route path="/admin/*" element={<AdminGate><AdminLayout /></AdminGate>}>
+        <Route index element={<AdminHome />} />
+        <Route path="pages" element={<AdminPagesList />} />
+        <Route path="pages/:slug" element={<AdminPageEditor />} />
+        <Route path="sermons" element={<AdminContentList type="sermons" />} />
+        <Route path="sermons/new" element={<AdminContentEditor type="sermons" isNewRoute />} />
+        <Route path="sermons/:slug" element={<AdminContentEditor type="sermons" />} />
+        <Route path="posts" element={<AdminContentList type="posts" />} />
+        <Route path="posts/new" element={<AdminContentEditor type="posts" isNewRoute />} />
+        <Route path="posts/:slug" element={<AdminContentEditor type="posts" />} />
+      </Route>
       <Route path="/sermons/:slug" element={<DetailPage config={details.sermons} />} />
       <Route path="/blog/:slug" element={<DetailPage config={details.posts} />} />
       <Route path="/events/:slug" element={<DetailPage config={details.events} />} />

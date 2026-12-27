@@ -1,3 +1,5 @@
+import Paragraphs from './Paragraphs.jsx';
+
 export default function RichTextBlock({ block, id, variant }) {
   return (
     <div className={`mx-auto px-6 py-10 sm:px-8 sm:py-14 ${variant === 'editorial' ? 'max-w-[70ch]' : 'max-w-7xl'}`}>
@@ -7,7 +9,7 @@ export default function RichTextBlock({ block, id, variant }) {
         </h2>
       )}
       <div className="space-y-5 text-lg leading-relaxed text-neutral-800">
-        {block.body.map((paragraph, index) => <p key={`${index}-${paragraph}`}>{paragraph}</p>)}
+        <Paragraphs paragraphs={block.body} />
       </div>
     </div>
   );

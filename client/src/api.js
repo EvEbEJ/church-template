@@ -17,6 +17,10 @@ export const getPages = (signal) => request('/api/pages', signal);
 export const getSermons = (signal) => request('/api/sermons?limit=3', signal);
 export const getEvents = (signal) => request('/api/events?when=upcoming&limit=3', signal);
 export const getPage = (slug, signal) => request(`/api/pages/${encodeURIComponent(slug)}`, signal);
+export const getAdminPagePreview = (slug, signal) => request(
+  `/api/admin/pages/${encodeURIComponent(slug)}/preview`,
+  signal,
+).then((result) => result.page);
 
 export function useApi(fetcher) {
   const [data, setData] = useState(null);

@@ -1,40 +1,107 @@
-const fs = require('node:fs/promises');
-const path = require('node:path');
+const { applyPageTextEdits, collectEditablePageText } = require('../utils/pageContent');
 
-const pagesDirectory = path.join(__dirname, '../data/pages');
-const validSlug = /^[a-z0-9-]+$/;
+const validSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-async function getPages(req, res, next) {
-  try {
-    const filenames = (await fs.readdir(pagesDirectory))
-      .filter((filename) => filename.endsWith('.json'))
-      .sort();
-    const pages = await Promise.all(filenames.map(async (filename) => {
-      const page = JSON.parse(await fs.readFile(path.join(pagesDirectory, filename), 'utf8'));
-      return { slug: page.slug, title: page.title };
-    }));
+function createPagesController(database) {
+  function getPages(req, res) {
+    const pages = database.prepare(`
+      SELECT slug, published_json FROM editable_pages
+      WHERE published_json IS NOT NULL
+      ORDER BY slug
+    `).all().map(({ slug, published_json }) => {
+      const page = JSON.parse(published_json);
+      return { slug, title: page.title };
+    });
     return res.json(pages);
-  } catch (error) {
-    return next(error);
   }
+
+  function getPage(req, res) {
+    const { slug } = req.params;
+    if (!validSlug.test(slug)) return res.status(404).json({ error: 'Not found' });
+    const row = database.prepare(`
+      SELECT published_json FROM editable_pages WHERE slug = ?
+    `).get(slug);
+    if (!row) return res.status(404).json({ error: 'Not found' });
+    return res.json(JSON.parse(row.published_json));
+  }
+
+  return { getPage, getPages };
 }
 
-async function getPage(req, res, next) {
-  const { slug } = req.params;
-  if (!validSlug.test(slug)) {
-    return res.status(404).json({ error: 'Not found' });
+function createAdminPagesHandlers(database) {
+  function getPages(req, res) {
+    const items = database.prepare(`
+      SELECT slug, published_json, draft_json FROM editable_pages ORDER BY slug
+    `).all().map(({ slug, published_json, draft_json }) => {
+      const page = JSON.parse(draft_json || published_json);
+      return { slug, title: page.title, status: draft_json ? 'draft' : 'published' };
+    });
+    return res.json({ items });
   }
 
-  try {
-    const filePath = path.join(pagesDirectory, `${slug}.json`);
-    const page = JSON.parse(await fs.readFile(filePath, 'utf8'));
-    return res.json(page);
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      return res.status(404).json({ error: 'Not found' });
+  function getPage(req, res) {
+    const { slug } = req.params;
+    if (!validSlug.test(slug)) return res.status(404).json({ error: 'Not found' });
+    const row = database.prepare(`
+      SELECT published_json, draft_json FROM editable_pages WHERE slug = ?
+    `).get(slug);
+    if (!row) return res.status(404).json({ error: 'Not found' });
+    const page = JSON.parse(row.draft_json || row.published_json);
+    return res.json({
+      page,
+      fields: collectEditablePageText(page),
+      status: row.draft_json ? 'draft' : 'published',
+    });
+  }
+
+  function getPreview(req, res) {
+    const { slug } = req.params;
+    if (!validSlug.test(slug)) return res.status(404).json({ error: 'Not found' });
+    const row = database.prepare(`
+      SELECT draft_json FROM editable_pages WHERE slug = ? AND draft_json IS NOT NULL
+    `).get(slug);
+    if (!row) return res.status(404).json({ error: 'Draft not found' });
+    return res.json({ page: JSON.parse(row.draft_json) });
+  }
+
+  function saveDraft(req, res, next) {
+    const { slug } = req.params;
+    if (!validSlug.test(slug)) return res.status(404).json({ error: 'Not found' });
+    const row = database.prepare(`
+      SELECT published_json, draft_json FROM editable_pages WHERE slug = ?
+    `).get(slug);
+    if (!row) return res.status(404).json({ error: 'Not found' });
+
+    try {
+      const sourcePage = JSON.parse(row.draft_json || row.published_json);
+      const { page, errors } = applyPageTextEdits(sourcePage, req.body?.fields);
+      if (Object.keys(errors).length) {
+        return res.status(400).json({ error: 'Please correct the page text.', fields: errors });
+      }
+      database.prepare(`
+        UPDATE editable_pages
+        SET draft_json = ?, updated_at = CURRENT_TIMESTAMP
+        WHERE slug = ?
+      `).run(JSON.stringify(page), slug);
+      return res.json({ page, fields: collectEditablePageText(page), status: 'draft' });
+    } catch (error) {
+      return next(error);
     }
-    return next(error);
   }
+
+  function publishPage(req, res) {
+    const { slug } = req.params;
+    if (!validSlug.test(slug)) return res.status(404).json({ error: 'Not found' });
+    const result = database.prepare(`
+      UPDATE editable_pages
+      SET published_json = draft_json, draft_json = NULL, updated_at = CURRENT_TIMESTAMP
+      WHERE slug = ? AND draft_json IS NOT NULL
+    `).run(slug);
+    if (!result.changes) return res.status(409).json({ error: 'Save a draft before publishing.' });
+    return res.json({ status: 'published' });
+  }
+
+  return { getPage, getPages, getPreview, publishPage, saveDraft };
 }
 
-module.exports = { getPage, getPages };
+module.exports = { createAdminPagesHandlers, createPagesController };

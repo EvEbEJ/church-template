@@ -9,8 +9,10 @@ const { createAdminRouter } = require('./routes/admin');
 const { findAdminSession, setNoIndexHeaders } = require('./utils/adminAuth');
 const infoRoutes = require('./routes/info');
 const givingRoutes = require('./routes/giving');
-const pageRoutes = require('./routes/pages');
-const listingRoutes = require('./routes/listings');
+const { createPagesRouter } = require('./routes/pages');
+const { createListingRouter } = require('./routes/listings');
+const { importLegacyContent } = require('./scripts/importContent');
+const { importLegacyPages } = require('./scripts/importPages');
 const ministriesRoutes = require('./routes/ministries');
 const contactRoutes = require('./routes/contact');
 const prayerRoutes = require('./routes/prayer');
@@ -25,11 +27,11 @@ app.use(cors());
 app.use('/api/admin', adminRouter);
 app.use('/api/info', infoRoutes);
 app.use('/api/giving', givingRoutes);
-app.use('/api/pages', pageRoutes);
+app.use('/api/pages', createPagesRouter(database));
 app.use('/api/ministries', ministriesRoutes);
 app.use('/api/contact', express.json({ limit: '20kb' }), contactRoutes);
 app.use('/api/prayer', express.json({ limit: '20kb' }), prayerRoutes);
-app.use('/api', listingRoutes);
+app.use('/api', createListingRouter(database));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
 if (process.env.NODE_ENV === 'production') {
@@ -94,6 +96,8 @@ app.use((error, req, res, next) => {
 
 try {
   runMigrations(database);
+  importLegacyContent(database);
+  importLegacyPages(database);
   app.listen(port, () => {
     console.log(`Trinity Chapel API listening on port ${port}`);
   });
